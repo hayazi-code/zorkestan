@@ -1,0 +1,3923 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>افسانهٔ مهرهای ساسانی</title>
+  <style>
+    :root {
+      --bg-a: #f7efdf;
+      --bg-b: #d8c09a;
+      --panel: #fff8ea;
+      --line: #c8a87b;
+      --text: #2e2318;
+      --muted: #6e5a44;
+      --accent: #7f2f21;
+      --accent-soft: #a14d3a;
+      --danger: #8e1f1f;
+      --ok: #245d3f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      direction: rtl;
+      color: var(--text);
+      font-family: "Tahoma", "Vazirmatn", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 10%, var(--bg-a), var(--bg-b));
+    }
+
+    .game-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 7px 18px rgba(62, 38, 20, 0.14);
+    }
+
+    .hero h1 {
+      margin: 0 0 0.4rem;
+      color: var(--accent);
+      font-size: 1.8rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    .status-strip {
+      margin-top: 0.85rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-height: 64px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .stat-card strong {
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .layout {
+      margin-top: 0.85rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    .narrative-panel,
+    .control-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 6px 14px rgba(62, 38, 20, 0.11);
+    }
+
+    .narrative-panel {
+      padding: 1rem;
+    }
+
+    .narrative-panel h2 {
+      margin: 0 0 0.5rem;
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    #roomDescription {
+      line-height: 1.95;
+      font-size: 1.03rem;
+    }
+
+    #roomDescription p {
+      margin: 0.35rem 0 0.55rem;
+    }
+
+    .poetry {
+      margin: 0.7rem 0;
+      padding: 0.55rem 0.75rem;
+      background: #f3e8d4;
+      border-right: 3px solid var(--accent-soft);
+      border-radius: 9px;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+
+    .quest-box {
+      margin-top: 0.7rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 9px;
+      background: #f8eeda;
+      border: 1px dashed var(--line);
+      line-height: 1.8;
+      color: #4d3d2b;
+      font-size: 0.95rem;
+    }
+
+    .log-box {
+      margin-top: 0.85rem;
+      border-top: 1px solid #e7d5bb;
+      padding-top: 0.7rem;
+    }
+
+    .log-box h3 {
+      margin: 0 0 0.45rem;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    #storyLog {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 280px;
+      overflow: auto;
+      padding-left: 0.2rem;
+    }
+
+    .log-entry {
+      background: #f8efdd;
+      border-right: 3px solid var(--line);
+      border-radius: 8px;
+      padding: 0.43rem 0.55rem;
+      line-height: 1.75;
+      white-space: pre-line;
+      font-size: 0.95rem;
+    }
+
+    .control-panel {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .panel-block {
+      border: 1px solid #e8d8bf;
+      border-radius: 10px;
+      padding: 0.65rem;
+      background: #fff6e7;
+    }
+
+    .panel-block h3 {
+      margin: 0 0 0.45rem;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .hint {
+      margin: 0 0 0.45rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      max-height: 290px;
+      overflow: auto;
+    }
+
+    .combat-grid {
+      margin-top: 0.45rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    button {
+      border: 1px solid #927253;
+      background: #f2e4cd;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 0.53rem 0.65rem;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background 140ms ease, transform 140ms ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: #ead4b0;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #enemyStatus {
+      margin: 0;
+      line-height: 1.75;
+      font-size: 0.94rem;
+    }
+
+    #inventoryList {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      max-height: 210px;
+      overflow: auto;
+    }
+
+    .inventory-item {
+      border: 1px solid #e5d2b2;
+      background: #f9efde;
+      border-radius: 8px;
+      padding: 0.4rem 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: baseline;
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .utility-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 10, 4, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 20;
+    }
+
+    .modal-overlay.hidden {
+      display: none;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: #fff8ec;
+      border: 1px solid #c8a67b;
+      border-radius: 13px;
+      box-shadow: 0 10px 28px rgba(35, 20, 12, 0.28);
+      padding: 1rem;
+    }
+
+    .modal h3 {
+      margin: 0 0 0.5rem;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .modal-body {
+      line-height: 1.9;
+      font-size: 1rem;
+      color: #3c2c1e;
+    }
+
+    .modal-body p {
+      margin: 0.2rem 0 0.55rem;
+    }
+
+    .modal-choices {
+      margin-top: 0.75rem;
+      display: grid;
+      gap: 0.42rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .utility-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hero">
+      <h1>افسانهٔ مهرهای ساسانی</h1>
+      <p>
+        ماجرای یک جادوآموز جوان در روزگار ساسانی؛ میان ایوان‌های بلند تیسفون، بیابان‌های داغ، معبدهای خاموش و کوهستان‌های برفی.
+        برای حرکت، از دکمه‌های جهت یا کلیدهای جهت‌نمای صفحه‌کلید استفاده کن.
+      </p>
+    </header>
+
+    <section class="status-strip">
+      <div class="stat-card"><span>تندرستی</span><strong id="hpStat">-</strong></div>
+      <div class="stat-card"><span>نیروی جادویی</span><strong id="manaStat">-</strong></div>
+      <div class="stat-card"><span>توان رزمی</span><strong id="attackStat">-</strong></div>
+      <div class="stat-card"><span>سکهٔ نقره</span><strong id="goldStat">-</strong></div>
+      <div class="stat-card"><span>فصل داستان</span><strong id="chapterStat">-</strong></div>
+      <div class="stat-card"><span>آوازه</span><strong id="reputationStat">-</strong></div>
+    </section>
+
+    <section class="layout">
+      <article class="narrative-panel">
+        <h2 id="roomTitle">-</h2>
+        <div id="roomDescription"></div>
+        <div id="questSummary" class="quest-box">-</div>
+        <div class="log-box">
+          <h3>رویدادهای تازه</h3>
+          <div id="storyLog"></div>
+        </div>
+      </article>
+
+      <aside class="control-panel">
+        <section class="panel-block">
+          <h3>حرکت</h3>
+          <p class="hint">کلیدهای جهت‌نما همان کار دکمه‌های زیر را انجام می‌دهند.</p>
+          <div id="navButtons" class="nav-grid"></div>
+        </section>
+
+        <section class="panel-block">
+          <h3>اقدام‌های ممکن</h3>
+          <div id="actionButtons" class="action-grid"></div>
+        </section>
+
+        <section class="panel-block" id="combatPanel" hidden>
+          <h3>نبرد نوبتی</h3>
+          <p id="enemyStatus">-</p>
+          <div class="combat-grid">
+            <button id="attackBtn" type="button">حمله</button>
+            <button id="defendBtn" type="button">دفاع</button>
+            <button id="spellBtn" type="button">افسون</button>
+            <button id="itemBtn" type="button">استفاده از ابزار</button>
+            <button id="fleeBtn" type="button">گریز</button>
+          </div>
+        </section>
+
+        <section class="panel-block">
+          <h3>کیسه و ابزار</h3>
+          <div id="inventoryList"></div>
+        </section>
+
+        <section class="panel-block utility-buttons">
+          <button id="saveBtn" type="button">ذخیرهٔ پیشرفت</button>
+          <button id="loadBtn" type="button">بارگذاری ذخیره</button>
+          <button id="restartBtn" type="button">شروع دوباره</button>
+        </section>
+      </aside>
+    </section>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-live="polite">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalChoices" class="modal-choices"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    // Utility helpers
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function poemBlock(text) {
+      return `<div class="poetry">${text.replace(/\n/g, "<br>")}</div>`;
+    }
+
+    function deepClone(value) {
+      return JSON.parse(JSON.stringify(value));
+    }
+
+    // Core domain classes
+    class Item {
+      constructor({ id, name, description, type, battleUsable = false, use = null }) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.type = type;
+        this.battleUsable = battleUsable;
+        this.use = use;
+      }
+    }
+
+    class Character {
+      constructor({ id, name, title, description }) {
+        this.id = id;
+        this.name = name;
+        this.title = title;
+        this.description = description;
+      }
+    }
+
+    class Room {
+      constructor({ id, name, intro = "", description = "", exits = () => ({}), actions = () => [] }) {
+        this.id = id;
+        this.name = name;
+        this.intro = intro;
+        this.description = description;
+        this.exits = exits;
+        this.actions = actions;
+      }
+
+      getIntro(game) {
+        return typeof this.intro === "function" ? this.intro(game) : this.intro;
+      }
+
+      getDescription(game) {
+        return typeof this.description === "function" ? this.description(game) : this.description;
+      }
+
+      getExits(game) {
+        const data = typeof this.exits === "function" ? this.exits(game) : this.exits;
+        return data || {};
+      }
+
+      getActions(game) {
+        const data = typeof this.actions === "function" ? this.actions(game) : this.actions;
+        return Array.isArray(data) ? data : [];
+      }
+    }
+
+    class Battle {
+      constructor(enemyConfig, hooks = {}) {
+        this.enemy = deepClone(enemyConfig);
+        this.enemy.currentHp = this.enemy.hp;
+        this.round = 1;
+        this.playerDefending = false;
+        this.enemyDefending = false;
+        this.finished = false;
+        this.hooks = hooks;
+
+        addLog(this.enemy.intro);
+      }
+
+      playerAttack() {
+        if (this.finished) {
+          return;
+        }
+
+        let damage = randomInt(state.stats.attack - 2, state.stats.attack + 5);
+        damage += Math.floor(state.stats.intellect / 5);
+        damage -= this.enemy.defense;
+        damage = Math.max(2, damage);
+
+        if (this.enemyDefending) {
+          damage = Math.max(1, Math.floor(damage * 0.55));
+          this.enemyDefending = false;
+        }
+
+        this.enemy.currentHp = clamp(this.enemy.currentHp - damage, 0, this.enemy.hp);
+        addLog(`ضربهٔ تو ${damage} واحد آسیب به ${this.enemy.name} زد.`);
+        this.afterPlayerAction();
+      }
+
+      playerDefend() {
+        if (this.finished) {
+          return;
+        }
+
+        this.playerDefending = true;
+        addLog("خود را پشت سپر جادویی نگه داشتی و برای هجوم دشمن آماده شدی.");
+        this.afterPlayerAction();
+      }
+
+      playerCastSpell(spellId) {
+        if (this.finished) {
+          return;
+        }
+
+        const spell = spellBook[spellId];
+        if (!spell || !state.knownSpells.includes(spellId)) {
+          addLog("این افسون را هنوز نیاموخته‌ای.");
+          renderAll();
+          return;
+        }
+
+        if (state.stats.mana < spell.cost) {
+          addLog("نیروی جادویی تو برای این افسون کافی نیست.");
+          renderAll();
+          return;
+        }
+
+        state.stats.mana -= spell.cost;
+
+        if (spell.type === "damage") {
+          let damage = randomInt(spell.min, spell.max) + Math.floor(state.stats.intellect / 3);
+          damage -= Math.floor(this.enemy.defense / 2);
+          damage = Math.max(4, damage);
+
+          if (this.enemyDefending) {
+            damage = Math.max(2, Math.floor(damage * 0.6));
+            this.enemyDefending = false;
+          }
+
+          this.enemy.currentHp = clamp(this.enemy.currentHp - damage, 0, this.enemy.hp);
+          addLog(`${spell.name} را جاری کردی و ${damage} واحد آسیب رساندی.`);
+        } else if (spell.type === "defend") {
+          this.playerDefending = true;
+          addLog("افسون دفاعی بر پیرامون تو حلقه زد و نیروی ضربهٔ بعدی دشمن را کاهش می‌دهد.");
+        } else if (spell.type === "heal") {
+          const heal = randomInt(spell.min, spell.max) + Math.floor(state.stats.intellect / 4);
+          const before = state.stats.hp;
+          state.stats.hp = clamp(state.stats.hp + heal, 0, state.stats.maxHp);
+          const real = state.stats.hp - before;
+          addLog(`افسون درمان را خواندی و ${real} واحد تندرستی بازیافتی.`);
+        }
+
+        this.afterPlayerAction();
+      }
+
+      playerUseItem(itemId) {
+        if (this.finished) {
+          return;
+        }
+
+        if (!hasItem(itemId)) {
+          addLog("این ابزار در کیسهٔ تو نیست.");
+          renderAll();
+          return;
+        }
+
+        if (itemId === "smokeBomb") {
+          if (this.enemy.boss) {
+            removeItem("smokeBomb", 1);
+            addLog("دود غلیظ برخاست؛ اما در میدان آیینی دژ، راه گریزی نداری.");
+            this.enemyTurn();
+            renderAll();
+            return;
+          }
+
+          removeItem("smokeBomb", 1);
+          addLog("بمب دود را انداختی و از میدان نبرد فاصله گرفتی.");
+          this.finished = true;
+          state.battle = null;
+          if (typeof this.hooks.onFlee === "function") {
+            this.hooks.onFlee();
+          }
+          renderAll();
+          return;
+        }
+
+        const item = itemCatalog[itemId];
+        if (!item || item.type !== "consumable" || !item.battleUsable) {
+          addLog("این وسیله در نبرد کارآمد نیست.");
+          renderAll();
+          return;
+        }
+
+        removeItem(itemId, 1);
+        const result = item.use ? item.use() : false;
+        if (!result) {
+          addItem(itemId, 1, false);
+          addLog("در این موقعیت، استفاده از آن سودی نداشت.");
+          renderAll();
+          return;
+        }
+
+        this.afterPlayerAction();
+      }
+
+      attemptFlee() {
+        if (this.finished) {
+          return;
+        }
+
+        if (this.enemy.boss) {
+          addLog("نیروی بستهٔ آیین، گریختن را ناممکن کرده است.");
+          this.enemyTurn();
+          renderAll();
+          return;
+        }
+
+        const chance = 0.42 + (hasItem("desertMap") ? 0.08 : 0);
+        if (Math.random() < chance) {
+          addLog("با حرکت سریع و خواندن ورد کوتاه، از نبرد بیرون رفتی.");
+          this.finished = true;
+          state.battle = null;
+          if (typeof this.hooks.onFlee === "function") {
+            this.hooks.onFlee();
+          }
+          renderAll();
+          return;
+        }
+
+        addLog("برای گریز دیر کردی و دشمن راه را بست.");
+        this.enemyTurn();
+        renderAll();
+      }
+
+      afterPlayerAction() {
+        if (this.finished) {
+          renderAll();
+          return;
+        }
+
+        if (this.enemy.currentHp <= 0) {
+          this.finish(true);
+          renderAll();
+          return;
+        }
+
+        this.maybeAllyAssist();
+        if (this.finished) {
+          renderAll();
+          return;
+        }
+
+        if (this.enemy.currentHp <= 0) {
+          this.finish(true);
+          renderAll();
+          return;
+        }
+
+        this.enemyTurn();
+        this.round += 1;
+        renderAll();
+      }
+
+      maybeAllyAssist() {
+        if (!state.flags.bahramAlly) {
+          return;
+        }
+
+        const chance = this.enemy.boss ? 0.3 : 0.23;
+        if (Math.random() >= chance) {
+          return;
+        }
+
+        const damage = randomInt(7, 13);
+        this.enemy.currentHp = clamp(this.enemy.currentHp - damage, 0, this.enemy.hp);
+        addLog(`بهرام از کنار میدان هجوم آورد و ${damage} واحد به دشمن آسیب زد.`);
+      }
+
+      enemyTurn() {
+        if (this.finished || this.enemy.currentHp <= 0) {
+          return;
+        }
+
+        const canDefend = !this.enemy.boss && Math.random() < 0.14;
+        if (canDefend) {
+          this.enemyDefending = true;
+          addLog(`${this.enemy.name} حالت دفاعی گرفت و ضربهٔ بعدی‌ات را دشوارتر کرد.`);
+          return;
+        }
+
+        const specialChance = this.enemy.specialChance || 0;
+        if (this.enemy.specialType && Math.random() < specialChance) {
+          this.runEnemySpecial();
+          return;
+        }
+
+        let damage = randomInt(this.enemy.attackMin, this.enemy.attackMax) - state.stats.defense;
+        damage = Math.max(2, damage);
+
+        if (this.playerDefending) {
+          damage = Math.max(1, Math.floor(damage * 0.45));
+          this.playerDefending = false;
+        }
+
+        if (state.flags.templeBlessing && Math.random() < 0.2) {
+          damage = Math.max(1, damage - 2);
+        }
+
+        state.stats.hp = clamp(state.stats.hp - damage, 0, state.stats.maxHp);
+        addLog(`${this.enemy.name} حمله کرد و ${damage} واحد از تندرستی تو کاست.`);
+
+        if (state.stats.hp <= 0) {
+          this.finish(false);
+        }
+      }
+
+      runEnemySpecial() {
+        if (this.enemy.specialType === "bleed") {
+          let damage = randomInt(9, 14) - Math.floor(state.stats.defense / 2);
+          damage = Math.max(4, damage);
+          if (this.playerDefending) {
+            damage = Math.max(2, Math.floor(damage * 0.55));
+            this.playerDefending = false;
+          }
+          state.stats.hp = clamp(state.stats.hp - damage, 0, state.stats.maxHp);
+          addLog(`${this.enemy.name} تیغ شن‌پوش پرتاب کرد و ${damage} واحد آسیب پیاپی رساند.`);
+        } else if (this.enemy.specialType === "freeze") {
+          let damage = randomInt(10, 16) - Math.floor(state.stats.defense / 2);
+          damage = Math.max(4, damage);
+          if (this.playerDefending) {
+            damage = Math.max(2, Math.floor(damage * 0.6));
+            this.playerDefending = false;
+          }
+          state.stats.hp = clamp(state.stats.hp - damage, 0, state.stats.maxHp);
+          state.stats.mana = clamp(state.stats.mana - 6, 0, state.stats.maxMana);
+          addLog(`${this.enemy.name} نفس یخی دمید؛ ${damage} آسیب دیدی و ۶ واحد نیروی جادویی از دست دادی.`);
+        } else if (this.enemy.specialType === "stoneRoar") {
+          let damage = randomInt(13, 19) - state.stats.defense;
+          damage = Math.max(5, damage);
+          if (this.playerDefending) {
+            damage = Math.max(3, Math.floor(damage * 0.6));
+            this.playerDefending = false;
+          }
+          state.stats.hp = clamp(state.stats.hp - damage, 0, state.stats.maxHp);
+          addLog(`غرش دیو سنگ‌آذر تالار را لرزاند و ${damage} واحد آسیب شدید وارد کرد.`);
+        } else if (this.enemy.specialType === "manaDrain") {
+          let damage = randomInt(12, 18) - Math.floor(state.stats.defense / 2);
+          damage = Math.max(5, damage);
+          if (this.playerDefending) {
+            damage = Math.max(3, Math.floor(damage * 0.63));
+            this.playerDefending = false;
+          }
+          const drain = randomInt(8, 14);
+          state.stats.hp = clamp(state.stats.hp - damage, 0, state.stats.maxHp);
+          state.stats.mana = clamp(state.stats.mana - drain, 0, state.stats.maxMana);
+          addLog(`توران‌مهر ورد مکنده خواند؛ ${damage} آسیب دیدی و ${drain} واحد مانا از کف دادی.`);
+        } else if (this.enemy.specialType === "shadowFlame") {
+          let damage = randomInt(14, 21) - Math.floor(state.stats.defense / 2);
+          damage = Math.max(6, damage);
+          if (this.playerDefending) {
+            damage = Math.max(3, Math.floor(damage * 0.6));
+            this.playerDefending = false;
+          }
+          state.stats.hp = clamp(state.stats.hp - damage, 0, state.stats.maxHp);
+          addLog(`سایهٔ اژدها شرارهٔ تیره افکند و ${damage} واحد آسیب زد.`);
+        }
+
+        if (state.stats.hp <= 0) {
+          this.finish(false);
+        }
+      }
+
+      finish(victory) {
+        if (this.finished) {
+          return;
+        }
+
+        this.finished = true;
+        state.battle = null;
+
+        if (victory) {
+          addLog(`نبرد با ${this.enemy.name} پایان یافت.`);
+
+          if (this.enemy.rewardGold) {
+            state.gold += this.enemy.rewardGold;
+            addLog(`${this.enemy.rewardGold} سکهٔ نقره به دست آوردی.`);
+          }
+
+          if (this.enemy.rewardItems) {
+            for (const [itemId, count] of Object.entries(this.enemy.rewardItems)) {
+              addItem(itemId, count, false);
+              const item = itemCatalog[itemId];
+              if (item) {
+                addLog(`${count} عدد ${item.name} به غنیمت گرفتی.`);
+              }
+            }
+          }
+
+          if (typeof this.hooks.onWin === "function") {
+            this.hooks.onWin();
+          }
+          return;
+        }
+
+        if (this.enemy.nonLethal) {
+          state.stats.hp = Math.max(1, state.stats.hp);
+          addLog("دوئل تمرینی بی‌مرگ بود و پیش از ضربهٔ آخر، میدان متوقف شد.");
+          if (typeof this.hooks.onLose === "function") {
+            this.hooks.onLose();
+          }
+          return;
+        }
+
+        if (!state.flags.secondChanceUsed) {
+          state.flags.secondChanceUsed = true;
+          state.stats.hp = Math.max(1, Math.floor(state.stats.maxHp * 0.45));
+          state.stats.mana = clamp(state.stats.mana + 18, 0, state.stats.maxMana);
+          addLog("نشان آتش بر سینه‌ات روشن شد؛ یک فرصت واپسین یافتی و از مرگ گریختی.");
+          if (typeof this.hooks.onLoseRecover === "function") {
+            this.hooks.onLoseRecover();
+          }
+          return;
+        }
+
+        if (typeof this.hooks.onLose === "function") {
+          this.hooks.onLose();
+        }
+        showGameOverModal();
+      }
+    }
+
+    function createInitialState() {
+      return {
+        currentRoomId: "hujreh",
+        visited: {},
+        log: [],
+        inventory: {
+          healingPotion: 2,
+          manaPotion: 1
+        },
+        gold: 24,
+        reputation: 0,
+        stats: {
+          maxHp: 112,
+          hp: 112,
+          maxMana: 66,
+          mana: 66,
+          attack: 14,
+          defense: 6,
+          intellect: 12
+        },
+        knownSpells: ["fireSpark", "ward", "heal"],
+        flags: {
+          questAccepted: false,
+          mentorSpoken: false,
+          notebookRead: false,
+          bahramMet: false,
+          bahramRelation: 0,
+          bahramAlly: false,
+          rivalHostile: false,
+          courtyardTraining: false,
+          atashBlessing: false,
+          ritualVerse: false,
+          palacePass: false,
+          archiveAccess: false,
+          iwanDebateDone: false,
+          sunSeal: false,
+          desertPermit: false,
+          merchantMet: false,
+          merchantTrust: false,
+          merchantOffended: false,
+          marketThiefResolved: false,
+          bazaarPoemHeard: false,
+          archiveChestLooted: false,
+          starPuzzleSolved: false,
+          gardenMeditated: false,
+          caravanQuestAccepted: false,
+          caravanQuestDone: false,
+          desertEncounterTriggered: false,
+          desertBanditDefeated: false,
+          towerRunesUnlocked: false,
+          silverMirror: false,
+          priestessMet: false,
+          priestessTrust: false,
+          templeDoorOpen: false,
+          waterSeal: false,
+          templeBlessing: false,
+          mountainCampPrepared: false,
+          snowBattleDone: false,
+          avalancheCleared: false,
+          echoSolved: false,
+          stoneSeal: false,
+          gateUnlocked: false,
+          finalPrepared: false,
+          turanShaken: false,
+          darkPact: false,
+          finalBattleStarted: false,
+          finalBossDefeated: false,
+          endingShown: false,
+          secondChanceUsed: false
+        },
+        battle: null,
+        modal: null
+      };
+    }
+
+    let state = createInitialState();
+    const SAVE_KEY = "sassanid_fantasy_save_v1";
+
+    const poetry = {
+      ferdowsiKnowledge: "توانا بود هر که دانا بود\nز دانش دل پیر برنا بود",
+      ferdowsiIran: "دریغ است ایران که ویران شود\nکنام پلنگان و شیران شود",
+      hafezAngels: "دوش دیدم که ملائک در میخانه زدند\nگل آدم بسرشتند و به پیمانه زدند",
+      hafezMercy: "آسایش دو گیتی تفسیر این دو حرف است\nبا دوستان مروت با دشمنان مدارا",
+      saadiHuman: "بنی‌آدم اعضای یکدیگرند\nکه در آفرینش ز یک گوهرند"
+    };
+
+    const characters = {
+      mentor: new Character({
+        id: "mentor",
+        name: "مِهرآذر",
+        title: "استاد اعظم آکادمی",
+        description: "مِهرآذر، موبد-جادوگری سالخورده با ردایی به رنگ خاکسترِ روشن، نگهبان پیمان‌های کهن تیسفون است."
+      }),
+      bahram: new Character({
+        id: "bahram",
+        name: "بهرام",
+        title: "شاگردِ رقیب",
+        description: "بهرام تندخو اما باهوش است؛ اگر اعتمادش را به دست آوری، در میدان‌های سخت پشتت می‌ایستد."
+      }),
+      merchant: new Character({
+        id: "merchant",
+        name: "شادان",
+        title: "بازرگان بازار بزرگ",
+        description: "شادان در میان بوی ادویه، پارچهٔ ابریشم و فلز داغ، از هر راهی که سود ببرد خبر دارد."
+      }),
+      priestess: new Character({
+        id: "priestess",
+        name: "آرناز",
+        title: "کاهنهٔ معبد آناهیتا",
+        description: "آرناز با صدایی آرام و نگاه نافذ، پیمان آب و پاکی را در محراب‌های سنگی پاس می‌دارد."
+      }),
+      antagonist: new Character({
+        id: "turanmehr",
+        name: "توران‌مهر",
+        title: "جادوگرِ گسسته‌پیمان",
+        description: "توران‌مهر روزگاری در حلقهٔ دبیران جادو بود؛ اکنون در سودای فرمانروایی، مهرها را می‌شکند."
+      })
+    };
+
+    const spellBook = {
+      fireSpark: {
+        id: "fireSpark",
+        name: "جرقهٔ آذر",
+        cost: 8,
+        type: "damage",
+        min: 16,
+        max: 24
+      },
+      ward: {
+        id: "ward",
+        name: "سپرِ سپند",
+        cost: 6,
+        type: "defend"
+      },
+      heal: {
+        id: "heal",
+        name: "درمانِ فروغ",
+        cost: 10,
+        type: "heal",
+        min: 18,
+        max: 30
+      },
+      storm: {
+        id: "storm",
+        name: "آذرخشِ مینوی",
+        cost: 14,
+        type: "damage",
+        min: 24,
+        max: 36
+      }
+    };
+
+    const itemCatalog = {
+      healingPotion: new Item({
+        id: "healingPotion",
+        name: "شربتِ بهبود",
+        description: "مایعی گیاهی برای بازیابی تندرستی.",
+        type: "consumable",
+        battleUsable: true,
+        use: () => {
+          const heal = randomInt(26, 38);
+          const before = state.stats.hp;
+          state.stats.hp = clamp(state.stats.hp + heal, 0, state.stats.maxHp);
+          const gained = state.stats.hp - before;
+          addLog(`شربت بهبود نوشیدی و ${gained} واحد تندرستی بازیافتی.`);
+          return true;
+        }
+      }),
+      manaPotion: new Item({
+        id: "manaPotion",
+        name: "اکسیرِ نیروی جادویی",
+        description: "جوهره‌ای برای بازگشت توان افسون.",
+        type: "consumable",
+        battleUsable: true,
+        use: () => {
+          const gain = randomInt(20, 32);
+          const before = state.stats.mana;
+          state.stats.mana = clamp(state.stats.mana + gain, 0, state.stats.maxMana);
+          const real = state.stats.mana - before;
+          addLog(`اکسیر نوشیدی و ${real} واحد نیروی جادویی به دست آوردی.`);
+          return true;
+        }
+      }),
+      smokeBomb: new Item({
+        id: "smokeBomb",
+        name: "بمب دود",
+        description: "برای گریز تاکتیکی از نبردهای غیرآیینی.",
+        type: "consumable",
+        battleUsable: true
+      }),
+      waterskin: new Item({
+        id: "waterskin",
+        name: "مَشکِ آب",
+        description: "در گذر از بیابان، از فرسودگی می‌کاهد.",
+        type: "quest"
+      }),
+      desertMap: new Item({
+        id: "desertMap",
+        name: "نقشهٔ راه بیابان",
+        description: "مسیر کاروانی تا واحه و معبد را نشان می‌دهد.",
+        type: "quest"
+      }),
+      royalLetter: new Item({
+        id: "royalLetter",
+        name: "نامهٔ مُهرشدهٔ استاد",
+        description: "اعتبار تو برای ورود به کاخ.",
+        type: "quest"
+      }),
+      silverMirror: new Item({
+        id: "silverMirror",
+        name: "آینهٔ سیمین",
+        description: "ابزار گشودن سازوکار نوری معبد.",
+        type: "quest"
+      }),
+      sunSeal: new Item({
+        id: "sunSeal",
+        name: "نشانِ خورشید",
+        description: "یکی از مهرهای سه‌گانهٔ نگهبان پیمان.",
+        type: "quest"
+      }),
+      waterSeal: new Item({
+        id: "waterSeal",
+        name: "نشانِ آب",
+        description: "مُهرِ پیوند پاکی و روشنایی.",
+        type: "quest"
+      }),
+      stoneSeal: new Item({
+        id: "stoneSeal",
+        name: "نشانِ سنگ",
+        description: "مُهرِ پایداری در برابر آشوب.",
+        type: "quest"
+      })
+    };
+
+    const enemyCatalog = {
+      trainingBahram: {
+        id: "trainingBahram",
+        name: "بهرامِ جوان",
+        hp: 44,
+        attackMin: 6,
+        attackMax: 11,
+        defense: 3,
+        intro: "دوئل تمرینی آغاز شد؛ بهرام لبخند کجی زد و عصا را بالا آورد.",
+        nonLethal: true
+      },
+      marketThug: {
+        id: "marketThug",
+        name: "اوباشِ سایه‌بازار",
+        hp: 54,
+        attackMin: 8,
+        attackMax: 13,
+        defense: 3,
+        intro: "در کوچهٔ پشت بازار، اوباش نقاب‌دار راهت را بست.",
+        rewardGold: 10,
+        rewardItems: { healingPotion: 1 }
+      },
+      sandRaider: {
+        id: "sandRaider",
+        name: "راهزنِ شن‌پوش",
+        hp: 72,
+        attackMin: 10,
+        attackMax: 16,
+        defense: 5,
+        intro: "گردباد شن کنار رفت و راهزنِ شن‌پوش با تیغ خمیده پدیدار شد.",
+        rewardGold: 14,
+        rewardItems: { manaPotion: 1 },
+        specialType: "bleed",
+        specialChance: 0.22
+      },
+      duneHyena: {
+        id: "duneHyena",
+        name: "کفتارِ شنی",
+        hp: 66,
+        attackMin: 10,
+        attackMax: 15,
+        defense: 4,
+        intro: "کفتارِ شنی با چشمان زرد به کاروان حمله‌ور شد.",
+        rewardGold: 12,
+        rewardItems: { healingPotion: 1 }
+      },
+      iceGhoul: {
+        id: "iceGhoul",
+        name: "غولِ برفی",
+        hp: 88,
+        attackMin: 12,
+        attackMax: 18,
+        defense: 6,
+        intro: "در مه سفید گذرگاه، غول برفی از دل بوران پیش آمد.",
+        rewardGold: 16,
+        specialType: "freeze",
+        specialChance: 0.2
+      },
+      rivalBahram: {
+        id: "rivalBahram",
+        name: "بهرامِ خشمگین",
+        hp: 92,
+        attackMin: 12,
+        attackMax: 19,
+        defense: 6,
+        intro: "بهرام با نگاه سرد گفت: «این بار رقابت پایان دارد.»",
+        rewardGold: 18,
+        nonLethal: true
+      },
+      templeGuardian: {
+        id: "templeGuardian",
+        name: "نگهبانِ سیمین",
+        hp: 90,
+        attackMin: 11,
+        attackMax: 18,
+        defense: 6,
+        intro: "پیکرهٔ سیمین زنده شد و با نیزهٔ نور به سویت آمد.",
+        rewardItems: { manaPotion: 1 }
+      },
+      stoneDemon: {
+        id: "stoneDemon",
+        name: "دیوِ سنگ‌آذر",
+        hp: 118,
+        attackMin: 14,
+        attackMax: 21,
+        defense: 8,
+        intro: "زمین شکافت و دیوِ سنگ‌آذر از ژرفنای غار برخاست.",
+        rewardGold: 20,
+        rewardItems: { healingPotion: 1 },
+        specialType: "stoneRoar",
+        specialChance: 0.22
+      },
+      finalMagePhaseOne: {
+        id: "finalMagePhaseOne",
+        name: "توران‌مهرِ گسسته‌پیمان",
+        hp: 150,
+        attackMin: 15,
+        attackMax: 22,
+        defense: 8,
+        intro: "توران‌مهر دایرهٔ آیین را روشن کرد و عصای سیاهش را به سوی تو نشانه رفت.",
+        specialType: "manaDrain",
+        specialChance: 0.26,
+        boss: true
+      },
+      finalShadowPhaseTwo: {
+        id: "finalShadowPhaseTwo",
+        name: "سایهٔ اژدهای آز",
+        hp: 126,
+        attackMin: 16,
+        attackMax: 24,
+        defense: 9,
+        intro: "از درون آتش تیره، سایهٔ اژدها شکل گرفت و سقف دژ را تاریک کرد.",
+        specialType: "shadowFlame",
+        specialChance: 0.3,
+        boss: true
+      }
+    };
+
+    function action(id, label, handler, options = {}) {
+      return {
+        id,
+        label,
+        handler,
+        visible: options.visible !== undefined ? options.visible : true,
+        enabled: options.enabled !== undefined ? options.enabled : true,
+        allowInBattle: options.allowInBattle || false
+      };
+    }
+
+    function addLog(text) {
+      state.log.push(text);
+      if (state.log.length > 90) {
+        state.log.shift();
+      }
+      if (uiReady) {
+        renderLog();
+      }
+    }
+
+    function hasItem(itemId, count = 1) {
+      return (state.inventory[itemId] || 0) >= count;
+    }
+
+    function addItem(itemId, count = 1, announce = true) {
+      if (!itemCatalog[itemId]) {
+        return;
+      }
+      state.inventory[itemId] = (state.inventory[itemId] || 0) + count;
+      if (announce) {
+        addLog(`${count} عدد ${itemCatalog[itemId].name} به کیسهٔ تو افزوده شد.`);
+      }
+    }
+
+    function removeItem(itemId, count = 1) {
+      if (!hasItem(itemId, count)) {
+        return false;
+      }
+      state.inventory[itemId] -= count;
+      if (state.inventory[itemId] <= 0) {
+        delete state.inventory[itemId];
+      }
+      return true;
+    }
+
+    function spendGold(amount) {
+      if (state.gold < amount) {
+        return false;
+      }
+      state.gold -= amount;
+      return true;
+    }
+
+    function applyNonBattleDamage(amount, reason) {
+      state.stats.hp = clamp(state.stats.hp - amount, 0, state.stats.maxHp);
+      addLog(`${reason} ${amount} واحد از تندرستی تو کاسته شد.`);
+
+      if (state.stats.hp > 0) {
+        return;
+      }
+
+      if (!state.flags.secondChanceUsed) {
+        state.flags.secondChanceUsed = true;
+        state.stats.hp = Math.max(1, Math.floor(state.stats.maxHp * 0.45));
+        state.stats.mana = clamp(state.stats.mana + 18, 0, state.stats.maxMana);
+        addLog("نشان آتش درخشید و از مرگ گریختی؛ با رمقی تازه برخاستی.");
+        return;
+      }
+
+      showGameOverModal();
+    }
+
+    function restPlayer(hpGain, manaGain, flavorText) {
+      const hpBefore = state.stats.hp;
+      const manaBefore = state.stats.mana;
+      state.stats.hp = clamp(state.stats.hp + hpGain, 0, state.stats.maxHp);
+      state.stats.mana = clamp(state.stats.mana + manaGain, 0, state.stats.maxMana);
+      const hpDelta = state.stats.hp - hpBefore;
+      const manaDelta = state.stats.mana - manaBefore;
+      addLog(`${flavorText} تندرستی: +${hpDelta} | نیروی جادویی: +${manaDelta}`);
+      renderAll();
+    }
+
+    function getEnemyTemplate(id) {
+      return deepClone(enemyCatalog[id]);
+    }
+
+    function startBattle(enemyConfig, hooks = {}) {
+      if (state.battle) {
+        return;
+      }
+      state.battle = new Battle(enemyConfig, hooks);
+      renderAll();
+    }
+
+    function getMissingSeals() {
+      const missing = [];
+      if (!state.flags.sunSeal) {
+        missing.push("نشان خورشید");
+      }
+      if (!state.flags.waterSeal) {
+        missing.push("نشان آب");
+      }
+      if (!state.flags.stoneSeal) {
+        missing.push("نشان سنگ");
+      }
+      return missing;
+    }
+
+    function getChapterLabel() {
+      if (!state.flags.questAccepted) {
+        return "پیش‌درآمد";
+      }
+      if (!state.flags.sunSeal) {
+        return "فصل یک: سایه بر تیسفون";
+      }
+      if (!state.flags.waterSeal) {
+        return "فصل دو: پیمان آب";
+      }
+      if (!state.flags.stoneSeal) {
+        return "فصل سه: آواز سنگ";
+      }
+      if (!state.flags.finalBossDefeated) {
+        return "فصل چهار: دژ سیاه";
+      }
+      return "فرجام";
+    }
+
+    function getQuestSummary() {
+      if (!state.flags.questAccepted) {
+        return "هدف کنونی: با استاد مِهرآذر پیمان ببند و مأموریت را بپذیر.";
+      }
+      if (!state.flags.sunSeal) {
+        return "هدف کنونی: به بایگانی کاخ راه یاب و نشان خورشید را بازیاب.";
+      }
+      if (!state.flags.waterSeal) {
+        return "هدف کنونی: از راه بیابان به معبد آناهیتا برس و نشان آب را به دست آور.";
+      }
+      if (!state.flags.stoneSeal) {
+        return "هدف کنونی: از کوهستان بگذر، غار ژرف را فتح کن و نشان سنگ را بردار.";
+      }
+      if (!state.flags.gateUnlocked) {
+        return "هدف کنونی: سه نشان را بر دروازهٔ آبسیدین بنشان و راه دژ سیاه را بگشا.";
+      }
+      if (!state.flags.finalBossDefeated) {
+        return "هدف کنونی: با توران‌مهر روبه‌رو شو و آیین تاریک را متوقف کن.";
+      }
+      if (!state.flags.endingShown) {
+        return "هدف کنونی: آیین مهر را کامل کن و سرنوشت نهایی را رقم بزن.";
+      }
+      return "ماجراجویی پایان یافته است. با شروع دوباره می‌توانی مسیر دیگری بیازمایی.";
+    }
+
+    // Interaction and story handlers
+    function talkMentor() {
+      if (state.flags.questAccepted) {
+        addLog("استاد مِهرآذر می‌گوید: «زمان اندک است؛ هر گام را سنجیده بردار.»");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        `گفت‌وگو با ${characters.mentor.name}`,
+        `<p>${characters.mentor.description}</p>
+         <p>او می‌گوید: «توران‌مهر سه مهر نگهبان را می‌خواهد تا شکافِ آتشِ آزمندی را بگشاید. اگر درنگ کنیم، قلب تیسفون در تاریکی فرو می‌رود.»</p>
+         ${poemBlock(poetry.ferdowsiKnowledge)}`,
+        [
+          {
+            label: "با جان و خرد پیمان می‌بندم.",
+            onSelect: () => {
+              state.flags.questAccepted = true;
+              state.flags.mentorSpoken = true;
+              state.reputation += 1;
+              if (!hasItem("royalLetter")) {
+                addItem("royalLetter", 1, false);
+              }
+              addLog("نامهٔ مُهرشدهٔ استاد را گرفتی؛ اکنون راه کاخ برایت گشوده‌تر است.");
+              addLog(`«${poetry.ferdowsiKnowledge.replace("\n", " / ")}»`);
+              renderAll();
+            }
+          },
+          {
+            label: "جزئیات خطر را بگویید، سپس می‌پذیرم.",
+            onSelect: () => {
+              state.flags.questAccepted = true;
+              state.flags.mentorSpoken = true;
+              state.reputation += 1;
+              if (!hasItem("royalLetter")) {
+                addItem("royalLetter", 1, false);
+              }
+              addItem("manaPotion", 1, false);
+              addLog("استاد نقشهٔ کلی راه را گفت و اکسیر جادویی به تو سپرد.");
+              addLog(`«${poetry.ferdowsiIran.replace("\n", " / ")}»`);
+              renderAll();
+            }
+          },
+          {
+            label: "اندکی زمان می‌خواهم.",
+            onSelect: () => {
+              addLog("استاد سکوت کرد و گفت: «زمان، همیشه به سود جوانی نمی‌گذرد.»");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function readNotebook() {
+      if (state.flags.notebookRead) {
+        addLog("دفتر تمرین را پیش‌تر خوانده‌ای و حاشیه‌هایش را به خاطر سپرده‌ای.");
+        renderAll();
+        return;
+      }
+
+      state.flags.notebookRead = true;
+      state.stats.maxMana += 6;
+      state.stats.mana = clamp(state.stats.mana + 8, 0, state.stats.maxMana);
+      addItem("manaPotion", 1, false);
+      addLog("در حاشیهٔ دفتر، وردی برای تمرکز یافتی؛ سقف نیروی جادویی‌ات ۶ واحد افزایش یافت.");
+      renderAll();
+    }
+
+    function talkBahram() {
+      if (!state.flags.bahramMet) {
+        openModal(
+          `گفت‌وگو با ${characters.bahram.name}`,
+          `<p>${characters.bahram.description}</p><p>او عصایش را روی شانه می‌چرخاند و می‌گوید: «می‌خواهی رفیق باشیم یا رقیب؟»</p>`,
+          [
+            {
+              label: "با احترام از یاری او در آینده سخن بگو.",
+              onSelect: () => {
+                state.flags.bahramMet = true;
+                state.flags.bahramRelation += 2;
+                state.reputation += 1;
+                addLog("بهرام دستت را فشرد: «در کوهستان اگر بخواهی، کنارت می‌آیم.»");
+                renderAll();
+              }
+            },
+            {
+              label: "او را به دوئل تمرینی دعوت کن.",
+              onSelect: () => {
+                state.flags.bahramMet = true;
+                state.flags.bahramRelation += 0;
+                startBattle(getEnemyTemplate("trainingBahram"), {
+                  onWin: () => {
+                    state.flags.bahramRelation += 1;
+                    addLog("در تمرین برتر شدی و بهرام با خنده گفت: «این برد را یادت می‌ماند.»");
+                    renderAll();
+                  },
+                  onLose: () => {
+                    state.flags.bahramRelation -= 1;
+                    addLog("در تمرین عقب افتادی؛ بهرام گفت: «باز هم می‌توانیم کنار هم باشیم.»");
+                    renderAll();
+                  }
+                });
+              }
+            },
+            {
+              label: "او را تحقیر کن و راهت را جدا کن.",
+              onSelect: () => {
+                state.flags.bahramMet = true;
+                state.flags.bahramRelation -= 3;
+                state.flags.rivalHostile = true;
+                state.reputation = Math.max(-5, state.reputation - 1);
+                addLog("بهرام نگاه سردی انداخت و گفت: «این گفتار را در برف کوهستان پاسخ می‌دهم.»");
+                renderAll();
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      if (state.flags.rivalHostile) {
+        addLog("بهرام با تلخی گفت: «راهی که برگزیدی، سایهٔ دشمنی دارد.»");
+      } else if (state.flags.bahramRelation >= 2) {
+        addLog("بهرام می‌گوید: «در دامنهٔ کوه اگر فراخوانی‌ام، خواهم آمد.»");
+      } else {
+        addLog("بهرام سری تکان داد: «رقابت هست، اما هنوز کار به دشمنی نکشیده.»");
+      }
+      renderAll();
+    }
+
+    function trainInCourtyard() {
+      if (state.flags.courtyardTraining) {
+        addLog("تمرین میدان را انجام داده‌ای؛ بدن و ذهنت آماده است.");
+        renderAll();
+        return;
+      }
+
+      state.flags.courtyardTraining = true;
+      state.stats.attack += 1;
+      state.stats.defense += 1;
+      addLog("با تمرین گام‌برداری و تمرکز، توان رزمی‌ات بالاتر رفت.");
+      renderAll();
+    }
+
+    function consultMobed() {
+      openModal(
+        "گفت‌وگو با موبد آتشکده",
+        `<p>موبد در برابر آتش مقدس می‌گوید: «هر قفل بزرگ، پیش از زور، دانایی می‌خواهد.»</p>
+         <p>او سه واژه را آهسته تکرار می‌کند: «پندار نیک، گفتار نیک، کردار نیک».</p>
+         ${poemBlock(poetry.hafezMercy)}`,
+        [
+          {
+            label: "سپاس و خداحافظ",
+            onSelect: () => {
+              state.reputation += 1;
+              addLog("راهنمایی موبد را به خاطر سپردی؛ شاید در بایگانی کاخ به کارت آید.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function tendSacredFlame() {
+      if (!state.flags.atashBlessing) {
+        state.flags.atashBlessing = true;
+        state.stats.maxMana += 5;
+        state.stats.mana = clamp(state.stats.mana + 12, 0, state.stats.maxMana);
+        addLog("در نگهداری آتش یاری دادی و برکت آتشکده، توان جادویی‌ات را افزایش داد.");
+      } else {
+        state.stats.mana = clamp(state.stats.mana + 10, 0, state.stats.maxMana);
+        addLog("کنار آتش مقدس نشستی و نیروی جادویی‌ات اندکی بازگشت.");
+      }
+      renderAll();
+    }
+
+    function studyRitualText() {
+      if (state.flags.ritualVerse) {
+        addLog("بیت آیینی را از بر داری و هنگام نیاز می‌توانی بر دروازه بخوانی.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "رسالهٔ پهلوی در نسخه‌خانه",
+        `<p>بر لوح چرمی آمده است: «آتشِ خرد، آبِ پیمان و سنگِ پایداری؛ این سه، آستانهٔ تاریکی را می‌بندند.»</p>
+         <p>دبیر پیر می‌گوید: «اگر این بیت را به‌درستی بخوانی، قدرت آیین دشمن کمتر می‌شود.»</p>`,
+        [
+          {
+            label: "بیت را از بر کنم.",
+            onSelect: () => {
+              state.flags.ritualVerse = true;
+              state.stats.intellect += 1;
+              addLog("بیت آیینی را حفظ کردی و در ذهن تو جای گرفت.");
+              renderAll();
+            }
+          },
+          {
+            label: "رونوشت بردارم و تمرین کنم.",
+            onSelect: () => {
+              state.flags.ritualVerse = true;
+              addLog("نسخه‌ای کوتاه برداشتی؛ شاید در لحظهٔ نهایی نجات‌بخش باشد.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function copyDesertMap() {
+      if (hasItem("desertMap")) {
+        addLog("نقشهٔ بیابان را همراه داری و مسیرهای کاروانی را می‌شناسی.");
+        renderAll();
+        return;
+      }
+
+      const cost = 6;
+      if (!spendGold(cost)) {
+        addLog("برای رونویسی نقشه سکهٔ کافی نداری.");
+        renderAll();
+        return;
+      }
+
+      addItem("desertMap", 1, false);
+      addLog("دبیر نسخه‌خانه با ۶ سکه، نقشهٔ کاروانی بیابان را برایت رونویسی کرد.");
+      renderAll();
+    }
+
+    function checkCaravanGate() {
+      if (state.flags.desertPermit) {
+        addLog("مجوز کاروانی مهر شده است؛ می‌توانی از بازار به سوی بیابان بروی.");
+      } else {
+        addLog("نگهبانان بازار می‌گویند بدون مُهر دربار، راه کاروانی بسته است.");
+      }
+      renderAll();
+    }
+
+    function talkMerchant() {
+      if (!state.flags.merchantMet) {
+        openModal(
+          `گفت‌وگو با ${characters.merchant.name}`,
+          `<p>${characters.merchant.description}</p><p>او کیسهٔ ادویه را می‌بندد و می‌گوید: «نقشه و ابزار سفر دارم، اما معامله آداب خودش را دارد.»</p>`,
+          [
+            {
+              label: "با احترام معامله کن (۸ سکه).",
+              onSelect: () => {
+                state.flags.merchantMet = true;
+                state.flags.merchantTrust = true;
+                state.flags.merchantOffended = false;
+                if (spendGold(8)) {
+                  addItem("desertMap", 1, false);
+                  addItem("smokeBomb", 1, false);
+                  addLog("شادان نقشه و یک بمب دود به تو داد و گفت: «راه را گم نمی‌کنی.»");
+                } else {
+                  addItem("desertMap", 1, false);
+                  addLog("شادان با دیدن جوانی‌ات گفت: «این بار نسیه؛ اما نامم را بد نگوی.»");
+                }
+                state.reputation += 1;
+                renderAll();
+              }
+            },
+            {
+              label: "چانه‌زنی حساب‌شده انجام بده.",
+              onSelect: () => {
+                state.flags.merchantMet = true;
+                const roll = randomInt(1, 10) + state.reputation;
+                const price = roll >= 7 ? 6 : 11;
+                if (spendGold(price)) {
+                  addItem("desertMap", 1, false);
+                  addLog(`پس از چانه‌زنی، نقشه را با ${price} سکه خریدی.`);
+                } else {
+                  addLog("چانه‌زنی نتیجه داد، اما سکه‌ات کافی نبود. شادان گفت بعدتر برگرد.");
+                }
+                state.flags.merchantTrust = roll >= 7;
+                state.flags.merchantOffended = roll < 7;
+                renderAll();
+              }
+            },
+            {
+              label: "با تهدید نقشه بخواه.",
+              onSelect: () => {
+                state.flags.merchantMet = true;
+                state.flags.merchantTrust = false;
+                state.flags.merchantOffended = true;
+                state.reputation = Math.max(-5, state.reputation - 1);
+                addLog("شادان عقب نشست و گفت: «در بیابان، تهدید به‌جای آب به کارت نمی‌آید.»");
+                renderAll();
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      if (state.flags.merchantOffended && !state.flags.merchantTrust) {
+        openModal(
+          "شادان هنوز دلخور است",
+          "او می‌گوید: «اگر احترام برگردد، معامله هم برمی‌گردد.»",
+          [
+            {
+              label: "پوزش بخواه و ۶ سکه پیشکش کن.",
+              onSelect: () => {
+                if (!spendGold(6)) {
+                  addLog("سکهٔ کافی برای دلجویی نداری.");
+                  renderAll();
+                  return;
+                }
+                state.flags.merchantTrust = true;
+                state.flags.merchantOffended = false;
+                addItem("desertMap", 1, false);
+                addLog("شادان پوزش را پذیرفت و نقشه را به تو سپرد.");
+                renderAll();
+              }
+            },
+            {
+              label: "فعلاً از دکان دور شوم.",
+              onSelect: () => {
+                addLog("دکان را ترک کردی و زمزمهٔ بازار در پشت سرت محو شد.");
+                renderAll();
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      addLog("شادان زیر لب گفت: «طوفان شن این هفته تند است؛ بی‌مشک آب راه نیفت.»");
+      renderAll();
+    }
+
+    function openMarketShop() {
+      const choices = [
+        {
+          label: "خرید شربت بهبود (۸ سکه)",
+          onSelect: () => {
+            if (!spendGold(8)) {
+              addLog("سکهٔ کافی نداری.");
+            } else {
+              addItem("healingPotion", 1, false);
+              addLog("یک شربت بهبود خریدی.");
+            }
+            openMarketShop();
+            renderAll();
+          }
+        },
+        {
+          label: "خرید اکسیر نیروی جادویی (۸ سکه)",
+          onSelect: () => {
+            if (!spendGold(8)) {
+              addLog("سکهٔ کافی نداری.");
+            } else {
+              addItem("manaPotion", 1, false);
+              addLog("یک اکسیر نیروی جادویی خریدی.");
+            }
+            openMarketShop();
+            renderAll();
+          }
+        },
+        {
+          label: "خرید بمب دود (۶ سکه)",
+          onSelect: () => {
+            if (!spendGold(6)) {
+              addLog("سکهٔ کافی نداری.");
+            } else {
+              addItem("smokeBomb", 1, false);
+              addLog("یک بمب دود خریدی.");
+            }
+            openMarketShop();
+            renderAll();
+          }
+        },
+        {
+          label: "پایان خرید",
+          onSelect: () => {
+            addLog("از دکان بیرون آمدی و صدای چکش مسگران را شنیدی.");
+            renderAll();
+          }
+        }
+      ];
+
+      openModal("دکان بازار", "فهرست کالاها پیش روی توست:", choices);
+    }
+
+    function chasePickpocket() {
+      if (state.flags.marketThiefResolved) {
+        addLog("کوچه آرام است و نگهبانان بازار پاس می‌دهند.");
+        renderAll();
+        return;
+      }
+
+      startBattle(getEnemyTemplate("marketThug"), {
+        onWin: () => {
+          state.flags.marketThiefResolved = true;
+          state.reputation += 1;
+          addLog("کیسهٔ مسروقه را به صاحبش رساندی؛ مردم بازار به نیکی از تو یاد کردند.");
+          renderAll();
+        }
+      });
+    }
+
+    function hearBazaarPoetry() {
+      if (state.flags.bazaarPoemHeard) {
+        addLog("نقال همان داستان را می‌خواند، اما اکنون معنی‌اش برایت آشناتر است.");
+        renderAll();
+        return;
+      }
+
+      state.flags.bazaarPoemHeard = true;
+      state.reputation += 1;
+      addLog("نقال پیر در گوشهٔ بازار خواند:");
+      addLog(poetry.saadiHuman);
+      addLog("مردم با شنیدن شعر به نیازمندان سکه دادند و حال‌وهوای بازار نرم شد.");
+      renderAll();
+    }
+
+    function presentLetterAtGate() {
+      if (state.flags.palacePass) {
+        addLog("نگهبانان دروازه تو را می‌شناسند و بی‌درنگ راه می‌دهند.");
+        renderAll();
+        return;
+      }
+
+      if (!hasItem("royalLetter")) {
+        addLog("بدون نامهٔ مُهرشده، نگهبان کاخ راه را نمی‌گشاید.");
+        renderAll();
+        return;
+      }
+
+      state.flags.palacePass = true;
+      addLog("نامهٔ استاد را نشان دادی؛ دروازهٔ کاخ سپید برایت گشوده شد.");
+      renderAll();
+    }
+
+    function persuadeGuard() {
+      if (state.flags.palacePass) {
+        addLog("دیگر نیازی به متقاعد کردن نگهبان نیست.");
+        renderAll();
+        return;
+      }
+
+      if (state.reputation >= 2) {
+        state.flags.palacePass = true;
+        addLog("نام نیک تو در شهر پیچیده است؛ نگهبان با احترام راه را باز کرد.");
+      } else {
+        addLog("نگهبان گفت: «دستور روشن است. یا مُهر بیاور یا برگرد.»");
+      }
+      renderAll();
+    }
+
+    function talkCourtScribe() {
+      if (state.flags.archiveAccess) {
+        addLog("دبیر دربار می‌گوید: «راه بایگانی برای تو باز است.»");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "دبیرِ دربار",
+        "دبیر با قلم نی بر دفتر می‌زند: «بایگانی مهرها برای هر رهگذر گشوده نیست. دلیل بیاور.»",
+        [
+          {
+            label: "با آرامش مأموریتت را شرح بده.",
+            onSelect: () => {
+              state.flags.archiveAccess = true;
+              state.reputation += 1;
+              addLog("دبیر مجوز ورود به بایگانی را صادر کرد.");
+              renderAll();
+            }
+          },
+          {
+            label: "نام استاد مِهرآذر را میان بگذار.",
+            onSelect: () => {
+              state.flags.archiveAccess = true;
+              addLog("با شنیدن نام استاد، دبیر درنگ نکرد و درِ بایگانی را گشود.");
+              renderAll();
+            }
+          },
+          {
+            label: "با تندی دستور بده.",
+            onSelect: () => {
+              if (spendGold(10)) {
+                state.flags.archiveAccess = true;
+                state.reputation = Math.max(-5, state.reputation - 1);
+                addLog("دبیر با سردی سکه‌ها را برداشت و بی‌حرف راه را باز کرد.");
+              } else {
+                addLog("تندی تو نتیجه نداد و سکهٔ کافی هم برای رشوه نداشتی.");
+              }
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function iwanDebate() {
+      if (state.flags.iwanDebateDone) {
+        addLog("مناظرهٔ درباری پایان یافته و جمع پراکنده شده است.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "مناظره در ایوان",
+        "یکی از موبدان می‌پرسد: «پایداری شاهنشاهی از بیم می‌آید یا از داد؟»",
+        [
+          {
+            label: "از داد و قانون سخن بگو.",
+            onSelect: () => {
+              state.flags.iwanDebateDone = true;
+              state.reputation += 1;
+              addLog("سخنت در ایوان پیچید و چند دبیر با تکان سر تأیید کردند.");
+              renderAll();
+            }
+          },
+          {
+            label: "از زور و شمشیر دفاع کن.",
+            onSelect: () => {
+              state.flags.iwanDebateDone = true;
+              state.reputation = Math.max(-5, state.reputation - 1);
+              addLog("سخنت جمعی را راضی کرد، اما دل بسیاری آزرده شد.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function solveArchivePuzzle() {
+      if (state.flags.sunSeal) {
+        addLog("نشان خورشید را از بایگانی برداشته‌ای و صندوق اکنون بسته است.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "قفل رمزی بایگانی",
+        "بر لوح طلایی نوشته‌اند: «سه بنیاد را بگو تا روشنایی رخ نماید.»",
+        [
+          {
+            label: "پندار نیک، گفتار نیک، کردار نیک",
+            onSelect: () => {
+              state.flags.sunSeal = true;
+              state.flags.desertPermit = true;
+              addItem("sunSeal", 1, false);
+              addLog("قفل نورانی گشوده شد و نشان خورشید در دستت نشست.");
+              addLog("دبیر مهر خروج کاروانی را نیز امضا کرد.");
+              renderAll();
+            }
+          },
+          {
+            label: "زور، زر، زمین",
+            onSelect: () => {
+              applyNonBattleDamage(9, "لوح با جرقهٔ تند پاسخ داد.");
+              renderAll();
+            }
+          },
+          {
+            label: "خون، آهن، آتش",
+            onSelect: () => {
+              applyNonBattleDamage(12, "قفل رمزی واکنش سخت نشان داد.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function lootArchiveChest() {
+      if (state.flags.archiveChestLooted) {
+        addLog("صندوقچهٔ کوچک بایگانی خالی است.");
+        renderAll();
+        return;
+      }
+
+      state.flags.archiveChestLooted = true;
+      state.gold += 15;
+      addItem("healingPotion", 1, false);
+      addLog("از صندوقچهٔ بایگانی، ۱۵ سکه و یک شربت بهبود یافتی.");
+      renderAll();
+    }
+
+    function readArchiveChronicles() {
+      addLog("در سالنامهٔ دربار آمده است که در معبد آناهیتا، نور و آب قفل قدس را می‌گشاید.");
+      addLog("یادداشت دیگری می‌گوید: «بی‌آینه، نور راه محراب را نمی‌یابد.»");
+      renderAll();
+    }
+
+    function meditateInGarden() {
+      if (!state.flags.gardenMeditated) {
+        state.flags.gardenMeditated = true;
+        state.stats.mana = clamp(state.stats.mana + 18, 0, state.stats.maxMana);
+        addLog("کنار جوی باغ شاهی نشستی و آرامش آب، نیروی جادویی‌ات را بالا برد.");
+        addLog(poetry.hafezAngels);
+      } else {
+        state.stats.mana = clamp(state.stats.mana + 9, 0, state.stats.maxMana);
+        addLog("هوای باغ، اندکی نیروی جادویی به تو بازگرداند.");
+      }
+      renderAll();
+    }
+
+    function talkGardener() {
+      addLog("باغبان گفت: «هر که نقش ستاره را بداند، آذرخش را رام می‌کند. سری به برج رصد بزن.»");
+      renderAll();
+    }
+
+    function solveStarPuzzle() {
+      if (state.flags.starPuzzleSolved) {
+        addLog("راز ستاره را پیش‌تر گشوده‌ای و آذرخش را می‌شناسی.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "معمای برج رصد",
+        "ستاره‌نگار می‌پرسد: «در بامدادهای تابستان، کدام اختر پیش از خورشید رخ می‌نماید؟»",
+        [
+          {
+            label: "زهره",
+            onSelect: () => {
+              state.flags.starPuzzleSolved = true;
+              if (!state.knownSpells.includes("storm")) {
+                state.knownSpells.push("storm");
+              }
+              state.stats.intellect += 1;
+              addLog("پاسخ درست بود؛ افسون «آذرخش مینوی» را آموختی.");
+              renderAll();
+            }
+          },
+          {
+            label: "مشتری",
+            onSelect: () => {
+              state.stats.mana = clamp(state.stats.mana - 6, 0, state.stats.maxMana);
+              addLog("پاسخ نادرست بود و حلقهٔ رصد، ۶ واحد از مانایت را گرفت.");
+              renderAll();
+            }
+          },
+          {
+            label: "سهیل",
+            onSelect: () => {
+              state.stats.mana = clamp(state.stats.mana - 6, 0, state.stats.maxMana);
+              addLog("پاسخ نادرست بود و حلقهٔ رصد، ۶ واحد از مانایت را گرفت.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function observeSky() {
+      addLog("فراز برج، آسمان بر فراز ایوان مدائن چون طوماری روشن گسترده است.");
+      addLog(poetry.hafezMercy);
+      renderAll();
+    }
+
+    function talkCaravanLeader() {
+      if (state.flags.caravanQuestDone) {
+        addLog("سرکاروان با لبخند گفت: «نامت میان راهروان پیچیده است.»");
+        renderAll();
+        return;
+      }
+
+      if (state.flags.caravanQuestAccepted) {
+        addLog("سرکاروان یادآوری کرد: «در واحه اگر کفتارها تاختند، یاری‌مان کن.»");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "سرکاروان مرزی",
+        "او گفت: «در راه واحه، دزدان و درندگان به ما می‌زنند. اگر یاری کنی، دستمزد می‌دهیم.»",
+        [
+          {
+            label: "می‌پذیرم؛ کاروان را یاری می‌کنم.",
+            onSelect: () => {
+              state.flags.caravanQuestAccepted = true;
+              addLog("پیشنهاد کاروان را پذیرفتی. در واحه منتظر آزمون تازه باش.");
+              renderAll();
+            }
+          },
+          {
+            label: "نمی‌پذیرم؛ راه خودم را می‌روم.",
+            onSelect: () => {
+              addLog("سرکاروان شانه بالا انداخت و به آماده‌سازی شترها پرداخت.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function buyWaterskin() {
+      if (hasItem("waterskin")) {
+        addLog("مَشک آب را داری و می‌توانی سفر خشک را بهتر تاب بیاوری.");
+        renderAll();
+        return;
+      }
+
+      if (!spendGold(5)) {
+        addLog("برای خرید مشک آب، ۵ سکه لازم است.");
+        renderAll();
+        return;
+      }
+
+      addItem("waterskin", 1, false);
+      addLog("مشک آب خریدی؛ فرسایش بیابان کمتر آزارت خواهد داد.");
+      renderAll();
+    }
+
+    function desertCautionAction() {
+      if (state.flags.desertBanditDefeated) {
+        addLog("رد پای راهزنان کهنه شده و راه کاروانی امن‌تر است.");
+        renderAll();
+        return;
+      }
+
+      startBattle(getEnemyTemplate("sandRaider"), {
+        onWin: () => {
+          state.flags.desertBanditDefeated = true;
+          addLog("راهزن شن‌پوش را شکست دادی و کاروانیان نفسی آسوده کشیدند.");
+          renderAll();
+        },
+        onFlee: () => {
+          addLog("راهزن هنوز در شنزار کمین کرده است؛ باز باید با او روبه‌رو شوی.");
+          renderAll();
+        }
+      });
+    }
+
+    function inspectTowerRunes() {
+      if (state.flags.towerRunesUnlocked) {
+        addLog("نقش‌ها خاموش‌اند و دهانهٔ زیرزمین باز مانده است.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "سنگ‌نوشتهٔ برج ویران",
+        "نقش‌ها می‌گویند: «روشنایی، روانی، پایداری»؛ ترتیب درست را لمس کن.",
+        [
+          {
+            label: "خورشید ← موج ← کوه",
+            onSelect: () => {
+              state.flags.towerRunesUnlocked = true;
+              addLog("سنگ‌در غرید و پلکان رو به پایین آشکار شد.");
+              renderAll();
+            }
+          },
+          {
+            label: "کوه ← خورشید ← موج",
+            onSelect: () => {
+              applyNonBattleDamage(8, "نقش‌ها جرقه زدند و دستانت را سوزاندند.");
+              renderAll();
+            }
+          },
+          {
+            label: "موج ← موج ← خورشید",
+            onSelect: () => {
+              applyNonBattleDamage(8, "نقش‌ها جرقه زدند و دستانت را سوزاندند.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function gatherTowerHerbs() {
+      const roll = randomInt(1, 100);
+      if (roll <= 35) {
+        addItem("healingPotion", 1, false);
+        addLog("از لابه‌لای سنگ‌ها گیاه دارویی یافتی و شربت بهبود ساختی.");
+      } else {
+        addLog("گیاهان این بار خشک و بی‌اثر بودند.");
+      }
+      renderAll();
+    }
+
+    function solveCisternPuzzle() {
+      if (state.flags.silverMirror) {
+        addLog("آینهٔ سیمین را برداشته‌ای و سازوکار آب‌انبار آرام است.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "معمای چرخ‌های آب",
+        "برای بالا آمدن سبد فلزی باید چرخ‌ها را به ترتیب درست بچرخانی.",
+        [
+          {
+            label: "شمالی، شرقی، مرکزی",
+            onSelect: () => {
+              state.flags.silverMirror = true;
+              addItem("silverMirror", 1, false);
+              addItem("manaPotion", 1, false);
+              addLog("سبد بالا آمد و آینهٔ سیمین را یافتی.");
+              renderAll();
+            }
+          },
+          {
+            label: "مرکزی، مرکزی، غربی",
+            onSelect: () => {
+              applyNonBattleDamage(7, "چرخ‌ها وارونه چرخیدند و آب جوش به کنارت پاشید.");
+              renderAll();
+            }
+          },
+          {
+            label: "شرقی، شمالی، غربی",
+            onSelect: () => {
+              applyNonBattleDamage(7, "چرخ‌ها وارونه چرخیدند و آب جوش به کنارت پاشید.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function drinkCisternWater() {
+      state.stats.mana = clamp(state.stats.mana + 8, 0, state.stats.maxMana);
+      addLog("آب خنک آب‌انبار گلویت را تازه کرد و اندکی نیروی جادویی بازگشت.");
+      renderAll();
+    }
+
+    function restAtOasis() {
+      restPlayer(18, 14, "زیر سایهٔ نخل‌ها آرمیدی.");
+    }
+
+    function talkWanderingPoet() {
+      addLog("شاعر دوره‌گرد کنار آب زمزمه کرد:");
+      addLog(poetry.saadiHuman);
+      addLog("او گفت: «در نبرد نهایی، به یاد داشته باش دشمن هم آینهٔ ترس توست.»");
+      renderAll();
+    }
+
+    function assistCaravan() {
+      if (!state.flags.caravanQuestAccepted) {
+        addLog("کاروانی برای یاری نخواسته است.");
+        renderAll();
+        return;
+      }
+
+      if (state.flags.caravanQuestDone) {
+        addLog("کاروان از منطقه گذشته و مأموریت فرعی پایان یافته است.");
+        renderAll();
+        return;
+      }
+
+      startBattle(getEnemyTemplate("duneHyena"), {
+        onWin: () => {
+          state.flags.caravanQuestDone = true;
+          state.gold += 12;
+          state.reputation += 1;
+          addItem("manaPotion", 1, false);
+          addLog("کاروان نجات یافت. دستمزد گرفتی و دعای خیرشان همراهت شد.");
+          renderAll();
+        }
+      });
+    }
+
+    function talkPriestess() {
+      if (!state.flags.priestessMet) {
+        openModal(
+          `گفت‌وگو با ${characters.priestess.name}`,
+          `<p>${characters.priestess.description}</p>
+           <p>او گفت: «در این معبد، دلِ آلوده از درون خویش شکست می‌خورد.»</p>`,
+          [
+            {
+              label: "با صداقت، هدف خود را بیان کن.",
+              onSelect: () => {
+                state.flags.priestessMet = true;
+                state.flags.priestessTrust = true;
+                state.reputation += 1;
+                addLog("آرناز به صداقتت اعتماد کرد و اجازهٔ آزمون محراب را داد.");
+                renderAll();
+              }
+            },
+            {
+              label: "با غرور بگو که خودت از همه داناتری.",
+              onSelect: () => {
+                state.flags.priestessMet = true;
+                state.flags.priestessTrust = false;
+                state.reputation = Math.max(-5, state.reputation - 1);
+                addLog("آرناز چهره درهم کشید: «راه محراب به تکبر گشوده نمی‌شود.»");
+                renderAll();
+              }
+            },
+            {
+              label: "از رنج کاروان‌ها بگو و یاری بخواه.",
+              onSelect: () => {
+                state.flags.priestessMet = true;
+                state.flags.priestessTrust = state.flags.caravanQuestDone || state.reputation >= 2;
+                if (state.flags.priestessTrust) {
+                  addLog("آرناز گفت: «اگر به مردم یاری رسانده‌ای، آب نیز تو را یاری می‌کند.»");
+                  state.reputation += 1;
+                } else {
+                  addLog("آرناز گفت: «سخن نیک است، اما آزمون هنوز باقی است.»");
+                }
+                renderAll();
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      if (state.flags.priestessTrust) {
+        addLog("آرناز گفت: «آینه را به نور بده؛ آب راه را نشان خواهد داد.»");
+      } else {
+        addLog("آرناز با احتیاط گفت: «راه محراب برایت بسته نیست، اما مراقب گام‌هایت باش.»");
+      }
+      renderAll();
+    }
+
+    function solveTemplePuzzle() {
+      if (state.flags.templeDoorOpen) {
+        addLog("درِ قدس معبد گشوده است.");
+        renderAll();
+        return;
+      }
+
+      if (!hasItem("silverMirror")) {
+        addLog("محراب می‌گوید بدون آینهٔ سیمین، نور به جایگاه درست نمی‌رسد.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "سازوکار نوری معبد",
+        "ماه‌تاب به حوض مرکزی می‌ریزد. باید نور را با آینه به محراب درست برسانی.",
+        [
+          {
+            label: "نورِ حوض شرقی را به محراب شمالی بازتابان.",
+            onSelect: () => {
+              state.flags.templeDoorOpen = true;
+              addLog("پرتو نقره‌ای بر سنگ نشست و درِ قدس با آوایی نرم گشوده شد.");
+              renderAll();
+            }
+          },
+          {
+            label: "آینه را در آب فروبر و منتظر بمان.",
+            onSelect: () => {
+              applyNonBattleDamage(8, "ورد نگهبان برآشفت و موج تیز به تو خورد.");
+              renderAll();
+            }
+          },
+          {
+            label: "آینه را به سقف گنبد بگیر.",
+            onSelect: () => {
+              applyNonBattleDamage(8, "ورد نگهبان برآشفت و موج تیز به تو خورد.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function lightTempleOffering() {
+      state.stats.mana = clamp(state.stats.mana + 10, 0, state.stats.maxMana);
+      addLog("چراغ نذری را روشن کردی و سکون معبد نیروی جادویی‌ات را نوسازی کرد.");
+      renderAll();
+    }
+
+    function receiveWaterSealBlessing() {
+      state.flags.waterSeal = true;
+      addItem("waterSeal", 1, false);
+      addLog("نشان آب را از محراب برگرفتی.");
+
+      if (state.flags.priestessTrust && !state.flags.templeBlessing) {
+        state.flags.templeBlessing = true;
+        state.stats.maxMana += 10;
+        state.stats.mana = clamp(state.stats.mana + 14, 0, state.stats.maxMana);
+        addLog("دعای آرناز بر تو نشست؛ سقف نیروی جادویی‌ات ۱۰ واحد افزایش یافت.");
+      }
+      renderAll();
+    }
+
+    function claimWaterSeal() {
+      if (state.flags.waterSeal) {
+        addLog("نشان آب اکنون در کیسهٔ توست.");
+        renderAll();
+        return;
+      }
+
+      if (!state.flags.templeDoorOpen) {
+        addLog("پیش از ورود به قدس، باید سازوکار نوری معبد را کامل کنی.");
+        renderAll();
+        return;
+      }
+
+      if (state.flags.priestessTrust) {
+        receiveWaterSealBlessing();
+        return;
+      }
+
+      startBattle(getEnemyTemplate("templeGuardian"), {
+        onWin: () => {
+          addLog("نگهبان سیمین آرام گرفت و راه مهر آب را پذیرفت.");
+          receiveWaterSealBlessing();
+          renderAll();
+        }
+      });
+    }
+
+    function recruitBahram() {
+      if (state.flags.bahramAlly) {
+        addLog("بهرام در کنار اردو منتظر فرمان حرکت است.");
+        renderAll();
+        return;
+      }
+
+      if (!state.flags.bahramMet) {
+        addLog("بهرام هنوز با تو پیمانی نبسته است.");
+        renderAll();
+        return;
+      }
+
+      if (state.flags.rivalHostile) {
+        addLog("پیام‌آور خبر آورد که بهرام با خشم از تو دوری می‌کند.");
+        renderAll();
+        return;
+      }
+
+      if (state.flags.bahramRelation >= 2) {
+        state.flags.bahramAlly = true;
+        addLog("بهرام گفت: «تا پایان دژ سیاه، شانه‌به‌شانه می‌جنگیم.»");
+      } else if (state.flags.bahramRelation >= 0) {
+        if (spendGold(4)) {
+          state.flags.bahramAlly = true;
+          addLog("با پیشکش ۴ سکه و صداقت، بهرام را برای همراهی قانع کردی.");
+        } else {
+          addLog("بهرام مردد است و برای تدارک سفر سهمی از هزینه می‌خواهد.");
+        }
+      } else {
+        addLog("رنجش قدیمی هنوز باقی است و بهرام دعوتت را نپذیرفت.");
+      }
+      renderAll();
+    }
+
+    function prepareMountainCamp() {
+      if (state.flags.mountainCampPrepared) {
+        addLog("اردوی کوهستانی آماده است و آتش کوچک هنوز گرم است.");
+        renderAll();
+        return;
+      }
+
+      state.flags.mountainCampPrepared = true;
+      state.stats.maxHp += 8;
+      state.stats.hp = clamp(state.stats.hp + 20, 0, state.stats.maxHp);
+      addLog("اردوی استوار برپا کردی؛ سقف تندرستی‌ات ۸ واحد بالا رفت.");
+      renderAll();
+    }
+
+    function forageMountainHerbs() {
+      if (randomInt(1, 100) <= 45) {
+        addItem("healingPotion", 1, false);
+        addLog("در شکاف سنگ‌ها گیاه کوهی یافتی و شربت بهبود آماده کردی.");
+      } else {
+        addLog("سرما تند بود و چیزی جز خزهٔ تلخ نیافتی.");
+      }
+      renderAll();
+    }
+
+    function triggerSnowBattle() {
+      if (state.flags.snowBattleDone) {
+        addLog("گذرگاه فعلاً امن است و کمینی دیده نمی‌شود.");
+        renderAll();
+        return;
+      }
+
+      if (state.flags.rivalHostile) {
+        startBattle(getEnemyTemplate("rivalBahram"), {
+          onWin: () => {
+            state.flags.snowBattleDone = true;
+            state.flags.rivalHostile = false;
+            addLog("بهرام پس از شکست گفت: «کینه را همین‌جا می‌گذارم.» و کنار کشید.");
+            renderAll();
+          },
+          onLose: () => {
+            state.flags.snowBattleDone = true;
+            state.flags.rivalHostile = false;
+            addLog("پس از دوئل سخت، بهرام بدون ضربهٔ مرگبار رفت و راهت را باز گذاشت.");
+            renderAll();
+          }
+        });
+        return;
+      }
+
+      startBattle(getEnemyTemplate("iceGhoul"), {
+        onWin: () => {
+          state.flags.snowBattleDone = true;
+          addLog("غول برفی فرو افتاد و گذرگاه نفس کشید.");
+          renderAll();
+        }
+      });
+    }
+
+    function clearAvalanche() {
+      if (state.flags.avalancheCleared) {
+        addLog("راه برف‌روبی شده و دهانهٔ غار پژواک نمایان است.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "مانع برفی گذرگاه",
+        "برای باز کردن مسیر، باید تصمیمی دقیق بگیری.",
+        [
+          {
+            label: "یخ را با جرقه‌های کنترل‌شده آرام ذوب کن.",
+            onSelect: () => {
+              state.flags.avalancheCleared = true;
+              addLog("برف سنگین نشست و راه شرقی گشوده شد.");
+              renderAll();
+            }
+          },
+          {
+            label: "با ضربه‌های پیاپی سنگ را بشکن.",
+            onSelect: () => {
+              applyNonBattleDamage(10, "شکست ناگهانی برف، تو را به دیواره کوبید.");
+              renderAll();
+            }
+          },
+          {
+            label: "راه را رها کن و بهار را صبر کن.",
+            onSelect: () => {
+              addLog("زمان به سود تو نیست؛ آیین تاریک برای بهار منتظر نمی‌ماند.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function solveEchoPuzzle() {
+      if (state.flags.echoSolved) {
+        addLog("پاسخ پژواک را می‌دانی و راه ژرفنا باز است.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        "معمای پژواک",
+        "آوایی از دل سنگ می‌پرسد: «خورشید، آب، سنگ... واژهٔ چهارم چیست؟»",
+        [
+          {
+            label: "پیمان",
+            onSelect: () => {
+              state.flags.echoSolved = true;
+              addLog("پژواک آرام گرفت و پلکان سنگی رو به ژرفنا گشوده شد.");
+              renderAll();
+            }
+          },
+          {
+            label: "خون",
+            onSelect: () => {
+              state.stats.mana = clamp(state.stats.mana - 8, 0, state.stats.maxMana);
+              addLog("غار پاسخ را نپذیرفت و ۸ واحد از نیروی جادویی‌ات کاسته شد.");
+              renderAll();
+            }
+          },
+          {
+            label: "فرمان",
+            onSelect: () => {
+              state.stats.mana = clamp(state.stats.mana - 8, 0, state.stats.maxMana);
+              addLog("غار پاسخ را نپذیرفت و ۸ واحد از نیروی جادویی‌ات کاسته شد.");
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function caveMeditation() {
+      state.stats.mana = clamp(state.stats.mana + 7, 0, state.stats.maxMana);
+      addLog("در تاریکی غار نفس کشیدی و پژواک آهسته آرامت کرد.");
+      renderAll();
+    }
+
+    function confrontStoneDemon() {
+      if (state.flags.stoneSeal) {
+        addLog("دیو سنگ‌آذر فرو افتاده و راه دروازهٔ آبسیدین باز است.");
+        renderAll();
+        return;
+      }
+
+      startBattle(getEnemyTemplate("stoneDemon"), {
+        onWin: () => {
+          state.flags.stoneSeal = true;
+          addItem("stoneSeal", 1, false);
+          addLog("نشان سنگ را از دل محراب شکسته برگرفتی.");
+          renderAll();
+        }
+      });
+    }
+
+    function inspectCrystalWall() {
+      addLog("روی دیوار بلوری نوشته شده: «هر مهر بی‌پیمان، خود علیه دارنده‌اش برمی‌خیزد.»");
+      renderAll();
+    }
+
+    function placeSealsAtGate() {
+      if (state.flags.gateUnlocked) {
+        addLog("دروازهٔ آبسیدین پیش‌تر گشوده شده است.");
+        renderAll();
+        return;
+      }
+
+      const missing = getMissingSeals();
+      if (missing.length) {
+        addLog(`هنوز این نشان‌ها را نداری: ${missing.join("، ")}.`);
+        renderAll();
+        return;
+      }
+
+      state.flags.gateUnlocked = true;
+      addLog("سه نشان را در شیارهای سیاه نشاندی و دروازه با غرشی عمیق باز شد.");
+      addLog(poetry.ferdowsiIran);
+      renderAll();
+    }
+
+    function reciteRitualAtGate() {
+      if (state.flags.finalPrepared) {
+        addLog("بیت آیینی را خوانده‌ای و حفاظ مهر بر گرد توست.");
+        renderAll();
+        return;
+      }
+
+      if (!state.flags.ritualVerse) {
+        addLog("بیت آیینی را هنوز از نسخه‌خانه نیاموخته‌ای.");
+        renderAll();
+        return;
+      }
+
+      state.flags.finalPrepared = true;
+      state.stats.attack += 1;
+      state.stats.defense += 1;
+      addLog("بیت آیینی را خواندی؛ نیروی دشمن در دژ سیاه کمی فروخواهد نشست.");
+      renderAll();
+    }
+
+    function inspectObsidianGate() {
+      if (!state.flags.gateUnlocked) {
+        addLog("دروازه از سنگ سیاه صیقلی ساخته شده و جای سه مهر بر آن دیده می‌شود.");
+      } else {
+        addLog("راه دژ باز است و نسیمی سرد از درون شکاف به بیرون می‌وزد.");
+      }
+      renderAll();
+    }
+
+    function buildFinalEnemyPhaseOne() {
+      const enemy = getEnemyTemplate("finalMagePhaseOne");
+      if (state.flags.finalPrepared) {
+        enemy.hp -= 22;
+        enemy.attackMin -= 2;
+        enemy.attackMax -= 2;
+      }
+      if (state.flags.turanShaken) {
+        enemy.hp -= 12;
+      }
+      if (state.flags.bahramAlly) {
+        enemy.hp -= 10;
+      }
+      if (state.flags.darkPact) {
+        state.stats.attack += 1;
+      }
+      enemy.hp = Math.max(95, enemy.hp);
+      return enemy;
+    }
+
+    function buildFinalEnemyPhaseTwo() {
+      const enemy = getEnemyTemplate("finalShadowPhaseTwo");
+      if (state.flags.finalPrepared) {
+        enemy.hp -= 18;
+        enemy.attackMax -= 2;
+      }
+      if (state.flags.bahramAlly) {
+        enemy.hp -= 10;
+      }
+      enemy.hp = Math.max(85, enemy.hp);
+      return enemy;
+    }
+
+    function startFinalBattle() {
+      if (state.flags.finalBossDefeated) {
+        addLog("آیین تاریک فروپاشیده است.");
+        renderAll();
+        return;
+      }
+
+      state.flags.finalBattleStarted = true;
+
+      startBattle(buildFinalEnemyPhaseOne(), {
+        onWin: () => {
+          addLog("توران‌مهر فرو افتاد، اما سایهٔ اژدها از آتش تاریک برخاست.");
+          startBattle(buildFinalEnemyPhaseTwo(), {
+            onWin: () => {
+              state.flags.finalBossDefeated = true;
+              addLog("سایهٔ اژدها از هم گسست و تالار دژ روشن شد.");
+              showEndingModal();
+              renderAll();
+            },
+            onLose: () => {
+              state.flags.finalBattleStarted = false;
+              addLog("سایهٔ اژدها هنوز پایدار است و باید دوباره آماده شوی.");
+              renderAll();
+            }
+          });
+          renderAll();
+        },
+        onLose: () => {
+          state.flags.finalBattleStarted = false;
+          addLog("توران‌مهر آیین را پیش برد؛ هنوز می‌توانی بازگردی و دوباره برخیزی.");
+          renderAll();
+        }
+      });
+    }
+
+    function confrontTuranmehr() {
+      if (state.flags.finalBossDefeated) {
+        addLog("دشمن شکست خورده است؛ تنها آیین پایانی باقی مانده.");
+        renderAll();
+        return;
+      }
+
+      openModal(
+        `رویارویی با ${characters.antagonist.name}`,
+        `<p>${characters.antagonist.description}</p>
+         <p>توران‌مهر می‌گوید: «قدرت را نمی‌توان در مُهرهای پوسیده زندانی کرد. کنار برو یا بسوز.»</p>`,
+        [
+          {
+            label: "با استدلال، از پیامد ویرانی سخن بگو.",
+            onSelect: () => {
+              if (state.reputation >= 2 || state.flags.priestessTrust) {
+                state.flags.turanShaken = true;
+                addLog("در نگاه توران‌مهر لحظه‌ای تردید نشست؛ حلقهٔ آیینش ناپایدارتر شد.");
+              } else {
+                addLog("توران‌مهر به سخنت خندید و حلقهٔ تاریک را تندتر چرخاند.");
+              }
+              startFinalBattle();
+              renderAll();
+            }
+          },
+          {
+            label: "بی‌درنگ او را به نبرد بخوان.",
+            onSelect: () => {
+              startFinalBattle();
+              renderAll();
+            }
+          },
+          {
+            label: "پیشنهاد قدرت مشترک بده.",
+            onSelect: () => {
+              state.flags.darkPact = true;
+              addLog("نفس تالار سنگین شد؛ پیمانی خاکستری بسته شد، اما نبرد ناگزیر ماند.");
+              startFinalBattle();
+              renderAll();
+            }
+          }
+        ]
+      );
+    }
+
+    function showEndingModal() {
+      if (state.flags.endingShown) {
+        return;
+      }
+      state.flags.endingShown = true;
+
+      let endingText = "";
+      if (state.flags.darkPact) {
+        endingText =
+          "تو دژ را از سقوط نجات دادی، اما در ژرفای دل، ردّی از پیمان خاکستری باقی ماند. شهر آرام شد، ولی سایه‌ای باریک در آیینهٔ روحت نشست.";
+      } else {
+        endingText =
+          "با شکستن آیین تاریک، تیسفون از آشوب رَست. آتشکده‌ها آرام گرفتند، کاروان‌ها دوباره راه افتادند و نام تو در میان شاگردان جوان نقل شد.";
+      }
+
+      const allyLine = state.flags.bahramAlly
+        ? "بهرام در واپسین لحظه کنار تو ایستاد و رفاقت دیرین به پیروزی گره خورد."
+        : "این راه را بیشتر به تنهایی پیمودی و هر گام را با ارادهٔ خود نگه داشتی.";
+
+      const trustLine = state.flags.priestessTrust
+        ? "دعای آرناز و پیمان آب، زخم‌های شهر را نرم‌تر بست."
+        : "معبد آناهیتا بی‌آن‌که پیوندی ژرف با تو ببندد، در سکوت به کار خود بازگشت.";
+
+      openModal(
+        "فرجام داستان",
+        `<p>${endingText}</p>
+         <p>${allyLine}</p>
+         <p>${trustLine}</p>
+         ${poemBlock(poetry.hafezMercy)}`,
+        [
+          {
+            label: "بازگشت به بازی",
+            onSelect: () => {
+              addLog("فرجام را دیدی؛ اکنون می‌توانی جهان را بیشتر کاوش کنی.");
+              renderAll();
+            }
+          },
+          {
+            label: "شروع دوباره با سرنوشت تازه",
+            onSelect: () => {
+              restartGame();
+            }
+          }
+        ]
+      );
+    }
+
+    function performFinalRitual() {
+      if (!state.flags.finalBossDefeated) {
+        addLog("تا زمانی که توران‌مهر شکست نخورد، آیین مهر کامل نمی‌شود.");
+        renderAll();
+        return;
+      }
+
+      showEndingModal();
+      renderAll();
+    }
+
+    function reflectAfterVictory() {
+      addLog("هوای دژ سبک‌تر شده است. شاید وقت آن باشد که در سفر بعدی، راهی دیگر بیازمایی.");
+      renderAll();
+    }
+
+    function showGameOverModal() {
+      openModal(
+        "فروافتادن",
+        "توانت به پایان رسیده است. می‌توانی از ذخیره بازگردی یا داستان را از نو آغاز کنی.",
+        [
+          {
+            label: "بارگذاری ذخیره",
+            enabled: !!localStorage.getItem(SAVE_KEY),
+            onSelect: () => {
+              loadGame();
+            }
+          },
+          {
+            label: "شروع دوباره",
+            onSelect: () => {
+              restartGame();
+            }
+          }
+        ]
+      );
+      renderAll();
+    }
+
+    // Rooms and map
+    const rooms = {
+      hujreh: new Room({
+        id: "hujreh",
+        name: "حجرهٔ شاگردی",
+        intro: "باد شامگاهی از سوی دجله می‌وزد و چراغ روغنی حجره را می‌لرزاند.",
+        description: (game) => {
+          let text =
+            "<p>حجرهٔ تو دیوارهایی گچی، قفسه‌ای از لوح‌های تمرین و صندوقچه‌ای چوبی دارد. از پنجرهٔ مشبک، گنبدهای تیسفون زیر نور کم‌جان دیده می‌شوند.</p>";
+          if (!game.flags.questAccepted) {
+            text +=
+              "<p>استاد مِهرآذر در آستانه ایستاده و پیداست که پیامی فوری برایت دارد.</p>";
+          } else {
+            text +=
+              "<p>نامهٔ مُهرشدهٔ استاد در کیسهٔ توست و نقشهٔ راه در ذهن تو شکل گرفته است.</p>";
+          }
+          return text;
+        },
+        exits: () => ({
+          east: "academyCourtyard"
+        }),
+        actions: (game) => [
+          action("mentor", "گفت‌وگو با استاد مِهرآذر", talkMentor, {
+            visible: !game.flags.questAccepted
+          }),
+          action("notebook", "مرور دفتر تمرین جادو", readNotebook, {
+            visible: !game.flags.notebookRead
+          }),
+          action("rest", "استراحت کوتاه کنار چراغ روغنی", () => {
+            restPlayer(14, 12, "نفسی تازه کردی.");
+          })
+        ]
+      }),
+
+      academyCourtyard: new Room({
+        id: "academyCourtyard",
+        name: "حیاط آموزشگاه جادو",
+        intro: "حیاط با سنگ‌فرش روشن و ستون‌های کوتاه پوشیده از نقوش حیوانی، قلب مدرسهٔ جادو است.",
+        description:
+          "<p>شاگردان در حلقه‌های کوچک ورد تمرین می‌کنند. صدای آب‌نمای میانی با ضربهٔ عصاها درهم می‌آمیزد. از اینجا راه کاخ، بازار و آتشکده جدا می‌شود.</p>",
+        exits: () => ({
+          west: "hujreh",
+          east: "atashkadeh",
+          south: "market",
+          north: "palaceGate"
+        }),
+        actions: () => [
+          action("bahram", "گفت‌وگو با بهرام", talkBahram),
+          action("train", "تمرین رزمی در میدان", trainInCourtyard, {
+            visible: !state.flags.courtyardTraining
+          }),
+          action("rest", "تنظیم نفس و تمرکز کوتاه", () => {
+            restPlayer(8, 8, "لحظه‌ای چشم بستی و ذهن را جمع کردی.");
+          })
+        ]
+      }),
+
+      atashkadeh: new Room({
+        id: "atashkadeh",
+        name: "آتشکدهٔ آذر",
+        intro: "بوی چوب صندل و آتش آرام، فضا را از هیاهوی شهر جدا می‌کند.",
+        description:
+          "<p>تالار آتشکده با سقف چوبی بلند و دیوارهای نقش‌دار آراسته شده است. فروغ آتش مقدس بر چهرهٔ موبدان می‌لغزد.</p>",
+        exits: () => ({
+          west: "academyCourtyard",
+          east: "scriptorium"
+        }),
+        actions: () => [
+          action("mobed", "پرسش از موبد آتشکده", consultMobed),
+          action("flame", "یاری در نگهداری آتش", tendSacredFlame),
+          action("rest", "نیایش کوتاه", () => {
+            restPlayer(6, 10, "در سکوت نیایش کردی.");
+          })
+        ]
+      }),
+
+      scriptorium: new Room({
+        id: "scriptorium",
+        name: "نسخه‌خانهٔ پهلوی",
+        intro: "لوح‌های چرمی و بوی جوهر کهنه، تو را به دل دانش پیشینیان می‌برد.",
+        description:
+          "<p>دبیران بر میزهای کوتاه خم شده‌اند و نسخه‌های پهلوی را بازنویسی می‌کنند. چراغ‌های کوچک، سایهٔ خطوط را روی پوست آهو می‌رقصانند.</p>",
+        exits: () => ({
+          west: "atashkadeh"
+        }),
+        actions: () => [
+          action("ritual", "مطالعهٔ رسالهٔ آیینی", studyRitualText, {
+            visible: !state.flags.ritualVerse
+          }),
+          action("map", "رونویسی نقشهٔ بیابان (۶ سکه)", copyDesertMap, {
+            visible: !hasItem("desertMap")
+          }),
+          action("rest", "نشستن و تمرکز در سکوت نسخه‌خانه", () => {
+            restPlayer(5, 9, "هوای خنک نسخه‌خانه آرامت کرد.");
+          })
+        ]
+      }),
+
+      market: new Room({
+        id: "market",
+        name: "بازار بزرگ تیسفون",
+        intro: "بازار با فریاد بازرگانان، بوی ادویه و برق سکه‌های نقره زنده است.",
+        description: (game) => {
+          let text =
+            "<p>زیر طاق‌های آجری، پارچه‌های رنگین آویخته و مسگران پشت پیشخوان‌ها مشغول‌اند. مردم از هر سوی شاهنشاهی اینجا رفت‌وآمد می‌کنند.</p>";
+          if (!game.flags.desertPermit) {
+            text += "<p>دروازهٔ شرقی کاروانی بسته است و نگهبانان مُهر دربار می‌خواهند.</p>";
+          } else {
+            text += "<p>دروازهٔ شرقی کاروانی گشوده است و شترها برای سفر بیابان آماده‌اند.</p>";
+          }
+          return text;
+        },
+        exits: (game) => {
+          const exits = { north: "academyCourtyard" };
+          if (game.flags.desertPermit) {
+            exits.east = "caravanserai";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("checkGate", "بررسی دروازهٔ کاروانی", checkCaravanGate),
+          action("merchant", "گفت‌وگو با شادانِ بازرگان", talkMerchant),
+          action("shop", "خرید ابزار از بازار", openMarketShop),
+          action("thief", "تعقیب جیب‌بر در گذر شمالی", chasePickpocket, {
+            visible: !state.flags.marketThiefResolved
+          }),
+          action("poetry", "شنیدن نقالی و شعر در بازار", hearBazaarPoetry, {
+            visible: !state.flags.bazaarPoemHeard
+          })
+        ]
+      }),
+
+      palaceGate: new Room({
+        id: "palaceGate",
+        name: "دروازهٔ کاخ سپید",
+        intro: "طاق بزرگ دروازه با آجرهای برجسته و نگهبانان زره‌پوش، شکوه دربار را نشان می‌دهد.",
+        description:
+          "<p>ایوان بلند کاخ از دور دیده می‌شود. نگهبانان با دقت به هر رهگذر می‌نگرند و جز با مجوز، کسی را راه نمی‌دهند.</p>",
+        exits: (game) => {
+          const exits = { south: "academyCourtyard" };
+          if (game.flags.palacePass) {
+            exits.north = "palaceIwan";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("letter", "ارائهٔ نامهٔ مُهرشده", presentLetterAtGate, {
+            visible: !state.flags.palacePass
+          }),
+          action("persuade", "متقاعد کردن نگهبان", persuadeGuard, {
+            visible: !state.flags.palacePass
+          }),
+          action("rest", "بررسی رفت‌وآمد نگهبانان", () => {
+            addLog("شیوهٔ پاس نگهبانان را دیدی و چند نکتهٔ امنیتی آموختی.");
+            renderAll();
+          })
+        ]
+      }),
+
+      palaceIwan: new Room({
+        id: "palaceIwan",
+        name: "ایوان کاخ سپید",
+        intro: "درون ایوان، ستون‌های بلند و گچ‌بری‌های ظریف چشم را خیره می‌کند.",
+        description:
+          "<p>کف ایوان از سنگ صیقلی است و دبیران در کنار دیوار نقش‌دار در رفت‌وآمدند. راه بایگانی، باغ شاهی و دروازهٔ بیرونی از اینجا جدا می‌شود.</p>",
+        exits: (game) => {
+          const exits = {
+            south: "palaceGate",
+            west: "royalGarden"
+          };
+          if (game.flags.archiveAccess) {
+            exits.east = "palaceArchive";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("scribe", "گفت‌وگو با دبیر دربار", talkCourtScribe, {
+            visible: !state.flags.archiveAccess
+          }),
+          action("debate", "شرکت در مناظرهٔ ایوان", iwanDebate, {
+            visible: !state.flags.iwanDebateDone
+          }),
+          action("mosaic", "تماشای نقش‌مایه‌های دیواری", () => {
+            addLog("در نقش دیوار، صحنهٔ پیروزی و آیین تاج‌گذاری شاهان ساسانی را می‌بینی.");
+            renderAll();
+          })
+        ]
+      }),
+
+      palaceArchive: new Room({
+        id: "palaceArchive",
+        name: "بایگانی مهرها",
+        intro: "قفسه‌های سنگین و صندوق‌های مُهرشده در سکوتی سنگین فرو رفته‌اند.",
+        description:
+          "<p>مشعل‌های کوتاه، بر لوح‌های زرین نور می‌پاشند. قفل رمزی بر صندوق مرکزی نشسته و نگهبان خاموشی بر فضا حاکم است.</p>",
+        exits: () => ({
+          west: "palaceIwan"
+        }),
+        actions: () => [
+          action("sealPuzzle", "گشودن قفل رمزی بایگانی", solveArchivePuzzle),
+          action("loot", "بازبینی صندوقچهٔ جانبی", lootArchiveChest, {
+            visible: !state.flags.archiveChestLooted
+          }),
+          action("chronicles", "مطالعهٔ سالنامه‌های کهن", readArchiveChronicles)
+        ]
+      }),
+
+      royalGarden: new Room({
+        id: "royalGarden",
+        name: "باغ شاهی",
+        intro: "جوی‌های باریک میان سروها می‌چرخند و عطر گل سرخ در هواست.",
+        description:
+          "<p>باغ در سکوتی باشکوه گسترده است. حوض‌های مرمرین و نیمکت‌های سنگی، خستگی سفر را از تن می‌گیرند.</p>",
+        exits: () => ({
+          east: "palaceIwan",
+          up: "observatory"
+        }),
+        actions: () => [
+          action("meditate", "تأمل کنار جوی آب", meditateInGarden),
+          action("gardener", "گفت‌وگو با باغبان سالخورده", talkGardener),
+          action("rest", "استراحت کوتاه در سایهٔ سرو", () => {
+            restPlayer(9, 7, "نسیم باغ آرامت کرد.");
+          })
+        ]
+      }),
+
+      observatory: new Room({
+        id: "observatory",
+        name: "برج رصد",
+        intro: "پلکان مارپیچ تو را به سکویی می‌رساند که آسمان را بی‌پرده می‌بینی.",
+        description:
+          "<p>ابزارهای برنجی اندازه‌گیری ستاره روی میز سنگی چیده شده‌اند. شبانگاه، آسمان چون دریای روشن بر فرازت می‌درخشد.</p>",
+        exits: () => ({
+          down: "royalGarden"
+        }),
+        actions: () => [
+          action("starPuzzle", "حل معمای ستاره‌نگار", solveStarPuzzle, {
+            visible: !state.flags.starPuzzleSolved
+          }),
+          action("sky", "تماشای آسمان و یادداشت نشانه‌ها", observeSky)
+        ]
+      }),
+
+      caravanserai: new Room({
+        id: "caravanserai",
+        name: "کاروانسرای مرزی",
+        intro: "شترها کنار دیوار خشتی زانو زده‌اند و کاروانیان بار می‌بندند.",
+        description:
+          "<p>کاروانسرا محل مبادلهٔ خبرهای راه است. صدای زنگولهٔ شترها و گفت‌وگوی راهروان از هر سو شنیده می‌شود.</p>",
+        exits: () => ({
+          west: "market",
+          east: "desertTrack"
+        }),
+        actions: () => [
+          action("leader", "گفت‌وگو با سرکاروان", talkCaravanLeader),
+          action("waterskin", "خرید مشک آب (۵ سکه)", buyWaterskin, {
+            visible: !hasItem("waterskin")
+          }),
+          action("rest", "استراحت کوتاه در سایهٔ دیوار", () => {
+            restPlayer(10, 6, "در سایهٔ کاروانسرا اندکی آرام گرفتی.");
+          })
+        ]
+      }),
+
+      desertTrack: new Room({
+        id: "desertTrack",
+        name: "راه شنزار",
+        intro: "افق بیابان با موج گرما می‌لرزد و راه، چون نخی باریک میان تپه‌های شن می‌پیچد.",
+        description:
+          "<p>باد داغ شن را روی رد پاها می‌پاشد. نشانه‌های کهن کاروانی کم‌سو اما هنوز پیداست.</p>",
+        exits: () => ({
+          west: "caravanserai",
+          east: "oasis",
+          south: "ruinedTower"
+        }),
+        actions: () => [
+          action("bandit", "پاک‌سازی مسیر از راهزن شن‌پوش", desertCautionAction, {
+            visible: !state.flags.desertBanditDefeated
+          }),
+          action("tracks", "خواندن نشانه‌های راه", () => {
+            if (hasItem("desertMap")) {
+              addLog("با کمک نقشه، کوتاه‌ترین مسیر تا واحه را تشخیص دادی.");
+            } else {
+              addLog("بدون نقشه، نشانه‌ها گمراه‌کننده‌اند و گرما فرصت خطا نمی‌دهد.");
+            }
+            renderAll();
+          }),
+          action("rest", "نشستن پشت صخره برای نفس‌گیری", () => {
+            restPlayer(7, 6, "نفسی عمیق کشیدی و راه را از نو سنجیدی.");
+          })
+        ]
+      }),
+
+      ruinedTower: new Room({
+        id: "ruinedTower",
+        name: "برج ویران بیابان",
+        intro: "نیم‌ستونی شکسته در باد ناله می‌کند و سایهٔ برج بر شن افتاده است.",
+        description:
+          "<p>دیوارهای فروریخته هنوز نشانه‌های آیینی دارند. در میانهٔ کف، حلقه‌ای از سنگ‌های رمزدار دیده می‌شود.</p>",
+        exits: (game) => {
+          const exits = {
+            north: "desertTrack"
+          };
+          if (game.flags.towerRunesUnlocked) {
+            exits.down = "cistern";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("runes", "بررسی نقش‌های سنگی", inspectTowerRunes),
+          action("herbs", "جست‌وجوی گیاهان صحرایی", gatherTowerHerbs)
+        ]
+      }),
+
+      cistern: new Room({
+        id: "cistern",
+        name: "آب‌انبار زیرزمینی",
+        intro: "هوای زیرزمین خنک و مرطوب است و قطره‌های آب در تاریکی می‌چکند.",
+        description:
+          "<p>چرخ‌دنده‌های زنگ‌زده کنار حوضچه‌ای سنگی نشسته‌اند. سکویی فلزی در عمق آب دیده می‌شود.</p>",
+        exits: () => ({
+          up: "ruinedTower"
+        }),
+        actions: () => [
+          action("wheel", "تنظیم چرخ‌های آب", solveCisternPuzzle, {
+            visible: !state.flags.silverMirror
+          }),
+          action("drink", "نوشیدن آب خنک", drinkCisternWater)
+        ]
+      }),
+
+      oasis: new Room({
+        id: "oasis",
+        name: "واحهٔ نیلوفر",
+        intro: "پس از شنزار بی‌پایان، آب زلال واحه همچون معجزه‌ای کوچک می‌درخشد.",
+        description: (game) => {
+          let text =
+            "<p>نخل‌ها دور حوض طبیعی حلقه زده‌اند. کاروان‌ها اینجا بار می‌گذارند و پیش از ادامهٔ راه نفسی تازه می‌کنند.</p>";
+          if (!game.flags.waterSeal) {
+            text += "<p>راه شمالی به دامنهٔ کوه بسته است؛ گویی بدون مهر آب، کوه تو را نمی‌پذیرد.</p>";
+          }
+          return text;
+        },
+        exits: (game) => {
+          const exits = {
+            west: "desertTrack",
+            east: "anahitaTemple"
+          };
+          if (game.flags.waterSeal) {
+            exits.north = "mountainFoothill";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("rest", "آسودن کنار نخل‌ها", restAtOasis),
+          action("poet", "گفت‌وگو با شاعر دوره‌گرد", talkWanderingPoet),
+          action("caravan", "یاری به کاروان آسیب‌دیده", assistCaravan, {
+            visible: state.flags.caravanQuestAccepted && !state.flags.caravanQuestDone
+          })
+        ]
+      }),
+
+      anahitaTemple: new Room({
+        id: "anahitaTemple",
+        name: "معبد آناهیتا",
+        intro: "پله‌های سنگی معبد به تالاری می‌رسد که بوی آب و بخور در آن پیچیده است.",
+        description:
+          "<p>ستون‌های بلند با نقش موج و نیلوفر، تالار را نگه داشته‌اند. در دوردست، دری سنگی به قدس معبد راه می‌دهد.</p>",
+        exits: (game) => {
+          const exits = {
+            west: "oasis"
+          };
+          if (game.flags.templeDoorOpen) {
+            exits.north = "templeSanctum";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("priestess", "گفت‌وگو با کاهنه آرناز", talkPriestess),
+          action("puzzle", "فعال‌سازی سازوکار نوری", solveTemplePuzzle, {
+            visible: !state.flags.templeDoorOpen
+          }),
+          action("offering", "روشن کردن چراغ نذری", lightTempleOffering)
+        ]
+      }),
+
+      templeSanctum: new Room({
+        id: "templeSanctum",
+        name: "قدس معبد",
+        intro: "تالار قدس با آبی آرام و محرابی نقره‌پوش، ساکت و پرهیبت است.",
+        description:
+          "<p>بر فراز محراب، ظرفی بلورین می‌درخشد که نشان آب در آن نگهداری می‌شود. هوا سنگین اما پاک است.</p>",
+        exits: () => ({
+          south: "anahitaTemple"
+        }),
+        actions: () => [
+          action("seal", "برداشتن نشان آب", claimWaterSeal)
+        ]
+      }),
+
+      mountainFoothill: new Room({
+        id: "mountainFoothill",
+        name: "دامنهٔ کوهستان",
+        intro: "بوی برف از بالادست می‌آید و صدای باد میان صخره‌ها می‌پیچد.",
+        description:
+          "<p>راه باریک کوهستان به گذرگاهی برفی می‌رسد. سنگ‌های تیره و بوته‌های کوتاه، چهرهٔ خشن مسیر را می‌سازند.</p>",
+        exits: () => ({
+          south: "oasis",
+          north: "snowPass"
+        }),
+        actions: () => [
+          action("bahram", "فراخواندن بهرام برای همراهی", recruitBahram, {
+            visible: !state.flags.bahramAlly
+          }),
+          action("camp", "برپا کردن اردوی کوهستانی", prepareMountainCamp),
+          action("forage", "گردآوری گیاهان کوهی", forageMountainHerbs)
+        ]
+      }),
+
+      snowPass: new Room({
+        id: "snowPass",
+        name: "گذرگاه برفی",
+        intro: "مه و برف راه را کوتاه و دید را کم کرده‌اند.",
+        description:
+          "<p>سنگ‌چین فروریخته بخشی از راه شرقی را بسته است. آثاری از کمین روی برف دیده می‌شود.</p>",
+        exits: (game) => {
+          const exits = {
+            south: "mountainFoothill"
+          };
+          if (game.flags.avalancheCleared) {
+            exits.east = "echoCave";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("ambush", "دفع کمین در گذرگاه", triggerSnowBattle, {
+            visible: !state.flags.snowBattleDone
+          }),
+          action("avalanche", "باز کردن مسیر برفی", clearAvalanche),
+          action("rest", "گرم‌کردن دست‌ها کنار سنگ پناه", () => {
+            restPlayer(6, 5, "با دشواری در سرما نفسی تازه کردی.");
+          })
+        ]
+      }),
+
+      echoCave: new Room({
+        id: "echoCave",
+        name: "غار پژواک",
+        intro: "هر گام تو چندبار در دیواره‌ها می‌پیچد؛ گویی غار پاسخ می‌دهد.",
+        description:
+          "<p>تالار غار با بلورهای تاریک پوشیده است. دهانه‌ای عمیق در کف دیده می‌شود که با رمز صوتی بسته مانده است.</p>",
+        exits: (game) => {
+          const exits = {
+            west: "snowPass"
+          };
+          if (game.flags.echoSolved) {
+            exits.down = "deepCave";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("echo", "پاسخ به معمای پژواک", solveEchoPuzzle, {
+            visible: !state.flags.echoSolved
+          }),
+          action("meditate", "نشستن در سکوت غار", caveMeditation)
+        ]
+      }),
+
+      deepCave: new Room({
+        id: "deepCave",
+        name: "ژرفنای سنگ",
+        intro: "هوای غار سنگین و گرم است؛ انگار زمین نفس می‌کشد.",
+        description:
+          "<p>محرابی شکسته در میانهٔ تالار دیده می‌شود. پشت آن، دیواره‌ای از بلور سیاه به دروازهٔ آبسیدین می‌رسد.</p>",
+        exits: (game) => {
+          const exits = {
+            up: "echoCave"
+          };
+          if (game.flags.stoneSeal) {
+            exits.east = "obsidianGate";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("demon", "رویارویی با دیو سنگ‌آذر", confrontStoneDemon, {
+            visible: !state.flags.stoneSeal
+          }),
+          action("crystal", "بررسی دیوار بلوری", inspectCrystalWall)
+        ]
+      }),
+
+      obsidianGate: new Room({
+        id: "obsidianGate",
+        name: "دروازهٔ آبسیدین",
+        intro: "دروازه‌ای سیاه و بلند چون تیغه‌ای عظیم در دل کوه ایستاده است.",
+        description:
+          "<p>شیارهای سه‌گانهٔ دروازه منتظر مهرها هستند. پس از آن، تنها راه مانده، تالار دژ سیاه خواهد بود.</p>",
+        exits: (game) => {
+          const exits = {
+            west: "deepCave"
+          };
+          if (game.flags.gateUnlocked) {
+            exits.north = "blackFortress";
+          }
+          return exits;
+        },
+        actions: () => [
+          action("inspect", "بررسی سازوکار دروازه", inspectObsidianGate),
+          action("seals", "نهادن سه نشان بر دروازه", placeSealsAtGate),
+          action("ritual", "خواندن بیت آیینی", reciteRitualAtGate)
+        ]
+      }),
+
+      blackFortress: new Room({
+        id: "blackFortress",
+        name: "تالار دژ سیاه",
+        intro: "ستون‌های تیره و آتشدان‌های کبود، تالاری وهم‌انگیز ساخته‌اند.",
+        description:
+          "<p>مرکز تالار با دایره‌ای آیینی پوشیده شده و بوی گوگرد در هواست. اینجا آخرین گره داستان بسته می‌شود.</p>",
+        exits: () => ({
+          south: "obsidianGate"
+        }),
+        actions: () => [
+          action("finalTalk", "رویارویی با توران‌مهر", confrontTuranmehr, {
+            visible: !state.flags.finalBossDefeated
+          }),
+          action("ritual", "اجرای آیین مهر", performFinalRitual, {
+            visible: state.flags.finalBossDefeated
+          }),
+          action("reflect", "تأمل بر سرنوشت دژ", reflectAfterVictory, {
+            visible: state.flags.finalBossDefeated
+          })
+        ]
+      })
+    };
+
+    function getCurrentRoom() {
+      return rooms[state.currentRoomId];
+    }
+
+    function handleRoomEntry(roomId, firstVisit) {
+      const room = rooms[roomId];
+      if (!room) {
+        return;
+      }
+
+      if (firstVisit) {
+        const intro = room.getIntro(state);
+        if (intro) {
+          addLog(intro);
+        }
+      }
+
+      if (roomId === "desertTrack" && !state.flags.desertEncounterTriggered) {
+        state.flags.desertEncounterTriggered = true;
+        if (!hasItem("desertMap")) {
+          const damage = hasItem("waterskin") ? 8 : 14;
+          applyNonBattleDamage(damage, "در شنزار بی‌نشان راه را گم کردی و گرما فشارت داد.");
+        } else {
+          addLog("نقشهٔ بیابان مسیر امن‌تری پیش پایت گذاشت.");
+        }
+      }
+
+      if (roomId === "snowPass" && firstVisit && !state.flags.mountainCampPrepared) {
+        applyNonBattleDamage(7, "باد تیز کوهستان بی‌پناهی‌ات را به رخ کشید.");
+      }
+
+      if (roomId === "blackFortress" && state.flags.finalPrepared) {
+        addLog("حفاظ آیینی که خوانده بودی، برابر سرمای تاریک تالار ایستادگی می‌کند.");
+      }
+    }
+
+    // Modal and UI rendering
+    function openModal(title, bodyHtml, choices = []) {
+      state.modal = {
+        title,
+        bodyHtml,
+        choices: choices.length
+          ? choices
+          : [
+              {
+                label: "بستن",
+                onSelect: () => {}
+              }
+            ]
+      };
+      renderModal();
+    }
+
+    function closeModal() {
+      state.modal = null;
+      renderModal();
+    }
+
+    function tryMove(direction) {
+      if (state.modal) {
+        addLog("ابتدا گفت‌وگوی جاری را ببند.");
+        renderAll();
+        return;
+      }
+
+      if (state.battle) {
+        addLog("در میانهٔ نبرد نمی‌توانی جابه‌جا شوی.");
+        renderAll();
+        return;
+      }
+
+      const room = getCurrentRoom();
+      const exits = room.getExits(state);
+      const target = exits[direction];
+
+      if (!target) {
+        addLog("از این سو راهی گشوده نیست.");
+        renderAll();
+        return;
+      }
+
+      state.currentRoomId = target;
+      const firstVisit = !state.visited[target];
+      state.visited[target] = (state.visited[target] || 0) + 1;
+      handleRoomEntry(target, firstVisit);
+      renderAll();
+    }
+
+    function handleArrowKeys(event) {
+      const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
+      if (!keys.includes(event.key)) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (state.modal || state.battle) {
+        return;
+      }
+
+      const exits = getCurrentRoom().getExits(state);
+
+      if (event.key === "ArrowUp") {
+        if (exits.north) {
+          tryMove("north");
+        } else if (exits.up) {
+          tryMove("up");
+        }
+      } else if (event.key === "ArrowDown") {
+        if (exits.south) {
+          tryMove("south");
+        } else if (exits.down) {
+          tryMove("down");
+        }
+      } else if (event.key === "ArrowLeft") {
+        tryMove("west");
+      } else if (event.key === "ArrowRight") {
+        tryMove("east");
+      }
+    }
+
+    function openSpellMenu() {
+      if (!state.battle) {
+        return;
+      }
+
+      const choices = state.knownSpells.map((id) => {
+        const spell = spellBook[id];
+        return {
+          label: `${spell.name} (${spell.cost} مانا)`,
+          enabled: state.stats.mana >= spell.cost,
+          onSelect: () => {
+            state.battle.playerCastSpell(id);
+          }
+        };
+      });
+
+      choices.push({
+        label: "انصراف",
+        onSelect: () => {
+          renderAll();
+        }
+      });
+
+      openModal("انتخاب افسون", "افسون مورد نظر را انتخاب کن:", choices);
+      renderAll();
+    }
+
+    function openItemMenu() {
+      if (!state.battle) {
+        return;
+      }
+
+      const consumables = Object.entries(state.inventory)
+        .filter(([itemId, qty]) => qty > 0 && itemCatalog[itemId] && itemCatalog[itemId].type === "consumable" && itemCatalog[itemId].battleUsable)
+        .map(([itemId, qty]) => ({ itemId, qty }));
+
+      if (!consumables.length) {
+        addLog("ابزار مصرفیِ مناسب نبرد در کیسه‌ات نیست.");
+        renderAll();
+        return;
+      }
+
+      const choices = consumables.map(({ itemId, qty }) => ({
+        label: `${itemCatalog[itemId].name} (×${qty})`,
+        onSelect: () => {
+          state.battle.playerUseItem(itemId);
+        }
+      }));
+
+      choices.push({
+        label: "انصراف",
+        onSelect: () => {
+          renderAll();
+        }
+      });
+
+      openModal("استفاده از ابزار", "کدام ابزار را در نبرد به کار می‌بری؟", choices);
+      renderAll();
+    }
+
+    function saveGame() {
+      if (state.battle) {
+        addLog("در میانهٔ نبرد نمی‌توان ذخیره کرد.");
+        renderAll();
+        return;
+      }
+
+      const payload = {
+        currentRoomId: state.currentRoomId,
+        visited: state.visited,
+        log: state.log,
+        inventory: state.inventory,
+        gold: state.gold,
+        reputation: state.reputation,
+        stats: state.stats,
+        knownSpells: state.knownSpells,
+        flags: state.flags
+      };
+
+      localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+      addLog("پیشرفت بازی ذخیره شد.");
+      renderAll();
+    }
+
+    function loadGame() {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) {
+        addLog("هیچ ذخیره‌ای پیدا نشد.");
+        renderAll();
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        const fresh = createInitialState();
+
+        state = {
+          ...fresh,
+          currentRoomId: parsed.currentRoomId || fresh.currentRoomId,
+          visited: parsed.visited || fresh.visited,
+          log: Array.isArray(parsed.log) ? parsed.log : fresh.log,
+          inventory: parsed.inventory || fresh.inventory,
+          gold: Number.isFinite(parsed.gold) ? parsed.gold : fresh.gold,
+          reputation: Number.isFinite(parsed.reputation) ? parsed.reputation : fresh.reputation,
+          stats: { ...fresh.stats, ...(parsed.stats || {}) },
+          knownSpells: Array.isArray(parsed.knownSpells) ? parsed.knownSpells : fresh.knownSpells,
+          flags: { ...fresh.flags, ...(parsed.flags || {}) },
+          battle: null,
+          modal: null
+        };
+
+        if (!state.visited[state.currentRoomId]) {
+          state.visited[state.currentRoomId] = 1;
+        }
+
+        addLog("بازی از ذخیره بارگذاری شد.");
+        renderAll();
+      } catch (error) {
+        addLog("ذخیره آسیب دیده یا خوانا نیست.");
+        renderAll();
+      }
+    }
+
+    function restartGame() {
+      state = createInitialState();
+      state.visited[state.currentRoomId] = 1;
+      addLog("سالِ سی‌وششم پادشاهی خسرو آغاز شد و آزمون تو از نو شکل گرفت.");
+      addLog(rooms[state.currentRoomId].getIntro(state));
+      renderAll();
+    }
+
+    // UI elements
+    const ui = {
+      hpStat: document.getElementById("hpStat"),
+      manaStat: document.getElementById("manaStat"),
+      attackStat: document.getElementById("attackStat"),
+      goldStat: document.getElementById("goldStat"),
+      chapterStat: document.getElementById("chapterStat"),
+      reputationStat: document.getElementById("reputationStat"),
+      roomTitle: document.getElementById("roomTitle"),
+      roomDescription: document.getElementById("roomDescription"),
+      questSummary: document.getElementById("questSummary"),
+      storyLog: document.getElementById("storyLog"),
+      navButtons: document.getElementById("navButtons"),
+      actionButtons: document.getElementById("actionButtons"),
+      combatPanel: document.getElementById("combatPanel"),
+      enemyStatus: document.getElementById("enemyStatus"),
+      inventoryList: document.getElementById("inventoryList"),
+      attackBtn: document.getElementById("attackBtn"),
+      defendBtn: document.getElementById("defendBtn"),
+      spellBtn: document.getElementById("spellBtn"),
+      itemBtn: document.getElementById("itemBtn"),
+      fleeBtn: document.getElementById("fleeBtn"),
+      saveBtn: document.getElementById("saveBtn"),
+      loadBtn: document.getElementById("loadBtn"),
+      restartBtn: document.getElementById("restartBtn"),
+      modalOverlay: document.getElementById("modalOverlay"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalBody: document.getElementById("modalBody"),
+      modalChoices: document.getElementById("modalChoices")
+    };
+
+    let uiReady = false;
+
+    const directionConfig = [
+      { dir: "up", label: "بالا" },
+      { dir: "north", label: "شمال" },
+      { dir: "down", label: "پایین" },
+      { dir: "west", label: "غرب" },
+      { dir: "south", label: "جنوب" },
+      { dir: "east", label: "شرق" }
+    ];
+
+    const navButtonsByDirection = {};
+
+    function initNavButtons() {
+      ui.navButtons.innerHTML = "";
+      directionConfig.forEach((entry) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = entry.label;
+        button.addEventListener("click", () => {
+          tryMove(entry.dir);
+        });
+        navButtonsByDirection[entry.dir] = button;
+        ui.navButtons.appendChild(button);
+      });
+    }
+
+    function renderStatus() {
+      ui.hpStat.textContent = `${state.stats.hp} / ${state.stats.maxHp}`;
+      ui.manaStat.textContent = `${state.stats.mana} / ${state.stats.maxMana}`;
+      ui.attackStat.textContent = `${state.stats.attack} (دفاع ${state.stats.defense})`;
+      ui.goldStat.textContent = `${state.gold}`;
+      ui.chapterStat.textContent = getChapterLabel();
+      ui.reputationStat.textContent = `${state.reputation}`;
+    }
+
+    function renderRoom() {
+      const room = getCurrentRoom();
+      ui.roomTitle.textContent = room.name;
+      ui.roomDescription.innerHTML = room.getDescription(state);
+      ui.questSummary.textContent = getQuestSummary();
+    }
+
+    function renderLog() {
+      ui.storyLog.innerHTML = "";
+      const recent = state.log.slice(-12).reverse();
+      for (const entry of recent) {
+        const box = document.createElement("div");
+        box.className = "log-entry";
+        box.textContent = entry;
+        ui.storyLog.appendChild(box);
+      }
+    }
+
+    function renderNavigation() {
+      const exits = getCurrentRoom().getExits(state);
+      for (const config of directionConfig) {
+        const button = navButtonsByDirection[config.dir];
+        const enabled = !!exits[config.dir] && !state.battle && !state.modal;
+        button.disabled = !enabled;
+      }
+    }
+
+    function renderActions() {
+      ui.actionButtons.innerHTML = "";
+      const room = getCurrentRoom();
+      const actions = room.getActions(state);
+
+      let visibleCount = 0;
+
+      actions.forEach((act) => {
+        const isVisible = typeof act.visible === "function" ? act.visible(state) : !!act.visible;
+        if (!isVisible) {
+          return;
+        }
+
+        visibleCount += 1;
+
+        const isEnabled = typeof act.enabled === "function" ? act.enabled(state) : !!act.enabled;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = act.label;
+
+        const blockedByBattle = state.battle && !act.allowInBattle;
+        button.disabled = !isEnabled || blockedByBattle || !!state.modal;
+
+        button.addEventListener("click", () => {
+          if (button.disabled) {
+            return;
+          }
+          act.handler();
+        });
+
+        ui.actionButtons.appendChild(button);
+      });
+
+      if (!visibleCount) {
+        const empty = document.createElement("p");
+        empty.className = "hint";
+        empty.textContent = "در این موقعیت اقدام ویژه‌ای در دسترس نیست.";
+        ui.actionButtons.appendChild(empty);
+      }
+    }
+
+    function renderInventory() {
+      ui.inventoryList.innerHTML = "";
+      const entries = Object.entries(state.inventory).filter(([, qty]) => qty > 0);
+
+      if (!entries.length) {
+        const empty = document.createElement("p");
+        empty.className = "hint";
+        empty.textContent = "کیسهٔ تو فعلاً خالی است.";
+        ui.inventoryList.appendChild(empty);
+        return;
+      }
+
+      entries.forEach(([itemId, qty]) => {
+        const item = itemCatalog[itemId];
+        if (!item) {
+          return;
+        }
+
+        const row = document.createElement("div");
+        row.className = "inventory-item";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const count = document.createElement("span");
+        count.textContent = `× ${qty}`;
+
+        row.appendChild(name);
+        row.appendChild(count);
+        ui.inventoryList.appendChild(row);
+      });
+    }
+
+    function renderCombat() {
+      if (!state.battle) {
+        ui.combatPanel.hidden = true;
+        return;
+      }
+
+      ui.combatPanel.hidden = false;
+      ui.enemyStatus.textContent = `${state.battle.enemy.name}: ${state.battle.enemy.currentHp} / ${state.battle.enemy.hp}`;
+
+      const disabled = !!state.modal;
+      ui.attackBtn.disabled = disabled;
+      ui.defendBtn.disabled = disabled;
+      ui.spellBtn.disabled = disabled;
+      ui.itemBtn.disabled = disabled;
+      ui.fleeBtn.disabled = disabled;
+    }
+
+    function renderModal() {
+      if (!state.modal) {
+        ui.modalOverlay.classList.add("hidden");
+        ui.modalOverlay.setAttribute("aria-hidden", "true");
+        return;
+      }
+
+      ui.modalOverlay.classList.remove("hidden");
+      ui.modalOverlay.setAttribute("aria-hidden", "false");
+      ui.modalTitle.textContent = state.modal.title;
+      ui.modalBody.innerHTML = state.modal.bodyHtml;
+      ui.modalChoices.innerHTML = "";
+
+      state.modal.choices.forEach((choice) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = choice.label;
+
+        const enabled = typeof choice.enabled === "function" ? choice.enabled(state) : choice.enabled;
+        if (enabled === false) {
+          button.disabled = true;
+        }
+
+        button.addEventListener("click", () => {
+          closeModal();
+          if (typeof choice.onSelect === "function") {
+            choice.onSelect();
+          }
+          renderAll();
+        });
+
+        ui.modalChoices.appendChild(button);
+      });
+    }
+
+    function renderAll() {
+      if (!uiReady) {
+        return;
+      }
+      state.stats.hp = clamp(state.stats.hp, 0, state.stats.maxHp);
+      state.stats.mana = clamp(state.stats.mana, 0, state.stats.maxMana);
+
+      renderStatus();
+      renderRoom();
+      renderLog();
+      renderNavigation();
+      renderActions();
+      renderInventory();
+      renderCombat();
+      renderModal();
+    }
+
+    // Event bindings
+    function bindEvents() {
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && state.modal) {
+          event.preventDefault();
+          closeModal();
+          renderAll();
+          return;
+        }
+        handleArrowKeys(event);
+      });
+
+      ui.attackBtn.addEventListener("click", () => {
+        if (state.battle) {
+          state.battle.playerAttack();
+        }
+      });
+
+      ui.defendBtn.addEventListener("click", () => {
+        if (state.battle) {
+          state.battle.playerDefend();
+        }
+      });
+
+      ui.spellBtn.addEventListener("click", () => {
+        openSpellMenu();
+      });
+
+      ui.itemBtn.addEventListener("click", () => {
+        openItemMenu();
+      });
+
+      ui.fleeBtn.addEventListener("click", () => {
+        if (state.battle) {
+          state.battle.attemptFlee();
+        }
+      });
+
+      ui.saveBtn.addEventListener("click", () => {
+        saveGame();
+      });
+
+      ui.loadBtn.addEventListener("click", () => {
+        loadGame();
+      });
+
+      ui.restartBtn.addEventListener("click", () => {
+        openModal(
+          "شروع دوباره",
+          "آیا می‌خواهی ماجراجویی فعلی از ابتدا آغاز شود؟",
+          [
+            {
+              label: "بله، از نو آغاز کن",
+              onSelect: () => {
+                restartGame();
+              }
+            },
+            {
+              label: "نه، ادامه می‌دهم",
+              onSelect: () => {
+                renderAll();
+              }
+            }
+          ]
+        );
+        renderAll();
+      });
+
+      ui.modalOverlay.addEventListener("click", (event) => {
+        if (event.target === ui.modalOverlay && state.modal) {
+          closeModal();
+          renderAll();
+        }
+      });
+    }
+
+    function initializeGame() {
+      state = createInitialState();
+      state.visited[state.currentRoomId] = 1;
+      addLog("سال سی‌وششم پادشاهی خسرو؛ تیسفون زیر ابرهای زمستانی نفس می‌کشد.");
+      addLog(rooms[state.currentRoomId].getIntro(state));
+      renderAll();
+    }
+
+    initNavButtons();
+    bindEvents();
+    uiReady = true;
+    initializeGame();
+  </script>
+</body>
+</html>
